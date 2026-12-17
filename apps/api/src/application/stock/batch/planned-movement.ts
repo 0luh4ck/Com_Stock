@@ -11,6 +11,7 @@ export interface PlannedMovement {
   readonly partyId: string | null;
   readonly reference: string | null;
   readonly note: string | null;
+  readonly inventorySessionId?: string | undefined;
 }
 
 export interface MovementBatch {

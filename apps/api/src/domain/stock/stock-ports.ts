@@ -2,9 +2,12 @@ import type {
   Movement,
   MovementListQuery,
   MovementType,
+  Period,
+  PeriodListQuery,
   StockLevel,
   StockLevelListQuery,
 } from '@stock/shared';
+import type { PeriodKey } from '../periods/period-keys.js';
 import type { Decimal } from '../shared/decimal.js';
 import type { Page } from '../shared/entity-store.js';
 import type { CostLayerState, ValuationState } from '../valuation/valuation-types.js';
@@ -26,6 +29,7 @@ export interface NewMovement extends LevelKey {
   readonly reference: string | null;
   readonly note: string | null;
   readonly partyId: string | null;
+  readonly inventorySessionId: string | null;
   readonly createdById: string;
 }
 
@@ -47,10 +51,16 @@ export interface StockLevelStore {
 export interface MovementStore {
   create(movement: NewMovement): Promise<Movement>;
   list(query: MovementListQuery): Promise<Page<Movement>>;
+  earliestOccurredAt(): Promise<Date | null>;
 }
 
 export interface PeriodStore {
   isClosed(year: number, month: number): Promise<boolean>;
+  lockShared(): Promise<void>;
+  lockExclusive(): Promise<void>;
+  last(): Promise<PeriodKey | null>;
+  close(key: PeriodKey, userId: string, at: Date): Promise<Period>;
+  list(query: PeriodListQuery): Promise<Page<Period>>;
 }
 
 export interface ValuationStore {

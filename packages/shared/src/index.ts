@@ -13,3 +13,5 @@ export * from './locations/locations.js';
 export * from './money/money.js';
 export * from './stock/movement-inputs.js';
 export * from './stock/movement-views.js';
+export * from './periods/periods.js';
+export * from './inventory/inventory.js';

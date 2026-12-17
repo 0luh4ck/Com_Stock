@@ -8,9 +8,7 @@ import type { PrismaClient } from '../infrastructure/generated/prisma/client.js'
 import type { RouteServices } from '../presentation/route-services.js';
 import { createAuthenticate } from '../presentation/shared/authentication.js';
 import { createAuthDependencies } from './auth-composition.js';
-import { createCatalogServices } from './catalog-composition.js';
-import { createMoneyServices } from './money-composition.js';
-import { createStockServices } from './stock-composition.js';
+import { createDomainServices } from './domain-services.js';
 import { createUserServices } from './user-composition.js';
 
 export async function createRouteServices(
@@ -22,9 +20,7 @@ export async function createRouteServices(
   const entityDeps = { unitOfWork: auth.unitOfWork, clock };
   return {
     ...createUserServices(auth),
-    ...createCatalogServices(entityDeps),
-    ...createMoneyServices(entityDeps),
-    ...createStockServices(entityDeps),
+    ...createDomainServices(entityDeps),
     authenticate: createAuthenticate(auth.accessTokens),
     loginRateLimitPerMinute: config.loginRateLimitPerMinute,
     login: createLoginUseCase(auth),

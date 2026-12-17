@@ -8,5 +8,9 @@ export function createMovementStore(db: DatabaseClient): MovementStore {
     create: async (movement) =>
       toMovement(await db.stockMovement.create({ data: movement, select: MOVEMENT_SELECT })),
     list: (query) => listMovements(db, query),
+    earliestOccurredAt: async () => {
+      const result = await db.stockMovement.aggregate({ _min: { occurredAt: true } });
+      return result._min.occurredAt;
+    },
   };
 }
