@@ -10,6 +10,8 @@ export const ERROR_CODES = [
   'NOT_FOUND',
   'CONFLICT',
   'UNPROCESSABLE',
+  'STOCK_INSUFFICIENT',
+  'PERIOD_CLOSED',
   'RATE_LIMITED',
   'INTERNAL_ERROR',
 ] as const;

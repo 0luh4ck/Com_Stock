@@ -155,3 +155,26 @@ Format : contexte, décision, conséquences.
 
 - Décision : `pnpm db:seed:volume` insère 50 000 produits et 200 000 mouvements `IN` (références `VOL-xxxxxx` et `VOLUME-n`) par SQL `generate_series`, plus les niveaux de stock correspondants, de façon idempotente. Il exige `pnpm db:seed` au préalable.
 - Limites : le tri par désignation n'a pas d'index B-tree ; la liste profonde triée par désignation est la plus lente (voir `docs/PROGRESSION.md`).
+
+## D-029 — Moteur de mouvements : lot, verrous, valorisation
+
+- Décision : chaque opération construit un lot (`MovementBatch`) exécuté par `executeBatch` dans une seule transaction Prisma : contrôle de période, verrous, application ligne par ligne (niveau de stock, valorisation, mouvement, audit). Verrous : `stock_levels` (ligne créée au besoin par `INSERT ... ON CONFLICT DO NOTHING`, puis `SELECT ... FOR UPDATE`) dans l'ordre trié `(productId, locationId)`, puis `product_valuations` dans l'ordre trié des produits. Tous les verrous sont pris avant toute écriture.
+- Limites : le verrou de valorisation est par produit, il sérialise donc déjà toutes les écritures d'un même produit ; le verrou de niveau reste pris (exigence du cahier des charges) et le test de concurrence échoue dès que les deux sont retirés (vérifié par mutation).
+
+## D-030 — Valorisation PUMP et FIFO (Strategy)
+
+- Décision : `ProductValuation` (quantité, valeur) est tenue à jour pour les deux méthodes. PUMP : coût moyen = valeur / quantité ; la dernière sortie vide exactement la valeur (aucun résidu d'arrondi). FIFO : une couche de coût par entrée ; une sortie consomme les couches les plus anciennes. Les valeurs sont arrondies à 4 décimales. Les calculs utilisent `ExactDecimal` (précision 50) ; la méthode est lue dans `settings` (`PUMP` par défaut).
+- Transferts : valorisés au coût courant (aperçu sans consommer de couche) ; les deux jambes portent la même valeur ; la valorisation globale ne change pas.
+- Retour client sans coût : coût moyen courant. Coût saisi par conditionnement : divisé par le facteur.
+
+## D-031 — Devises, dates et périodes dans les mouvements
+
+- Décision : coût saisi dans la devise du fournisseur, converti au taux en vigueur à la date du mouvement ; le taux et la devise sont enregistrés. Sans taux : `422`. Sorties et transferts : devise de référence, taux 1. Date future de plus de 5 minutes : `422`. Période clôturée (année / mois UTC de `occurredAt`) : `409 PERIOD_CLOSED`. La gestion des clôtures vient en phase 5 ; seule la lecture du statut est en place.
+
+## D-032 — Codes d'erreur métier du stock
+
+- Décision : `STOCK_INSUFFICIENT` et `PERIOD_CLOSED` (HTTP 409) ajoutés aux codes d'erreur ; `InvalidRequestError` (400) pour les règles non exprimables en schéma (source = destination).
+
+## D-033 — Seuils et alertes
+
+- Décision : la création et la résolution des alertes de seuil, avec diffusion SSE, sont traitées en phase 7 ; la phase 4 n'écrit aucune alerte.
