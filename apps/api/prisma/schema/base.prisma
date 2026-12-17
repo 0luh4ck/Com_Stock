@@ -1,0 +1,61 @@
+generator client {
+  provider = "prisma-client"
+  output   = "../../src/infrastructure/generated/prisma"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+enum Role {
+  ADMIN
+  MANAGER
+  STOREKEEPER
+  AUDITOR
+}
+
+enum LocationType {
+  ZONE
+  AISLE
+  BIN
+}
+
+enum PartyType {
+  SUPPLIER
+  CUSTOMER
+}
+
+enum MovementType {
+  IN
+  OUT
+  TRANSFER_OUT
+  TRANSFER_IN
+  RETURN_SUPPLIER
+  RETURN_CUSTOMER
+  ADJUSTMENT_IN
+  ADJUSTMENT_OUT
+}
+
+enum PurchaseOrderStatus {
+  DRAFT
+  ORDERED
+  PARTIAL
+  RECEIVED
+  CANCELLED
+}
+
+enum InventoryStatus {
+  DRAFT
+  COUNTING
+  VALIDATED
+}
+
+enum PeriodStatus {
+  OPEN
+  CLOSED
+}
+
+enum AlertStatus {
+  OPEN
+  RESOLVED
+}
