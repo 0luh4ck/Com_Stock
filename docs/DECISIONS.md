@@ -191,3 +191,9 @@ Format : contexte, décision, conséquences.
 - Concurrence : la session est verrouillée (`FOR UPDATE`) pendant les transitions ; deux validations simultanées donnent une réussite et un `409`.
 - Limite : la validation se fait dans une transaction de 10 secondes maximum ; un inventaire de plusieurs milliers de lignes écartées pourrait la dépasser (non mesuré).
 - Numéro d'inventaire : `INV-<année>-<8 caractères d'un UUID>`.
+
+## D-036 — Bons de commande et réceptions
+
+- Décision : numéro `PO-<année>-<8 caractères d'un UUID>`. Création (`PURCHASE_WRITE`) : fournisseur actif de type `SUPPLIER` (`422` sinon), devise active (par défaut la devise de référence), produits actifs sans doublon (`400`). Modification (lignes, date attendue) réservée au brouillon (`409`). Transitions : `DRAFT` → `ORDERED` / `CANCELLED`, `ORDERED` → `PARTIAL` / `RECEIVED` / `CANCELLED`, `PARTIAL` → `PARTIAL` / `RECEIVED` ; l'annulation est donc impossible dès qu'une réception existe (`409`).
+- Réception (`PURCHASE_RECEIVE`, ouverte au magasinier) : le bon est verrouillé (`FOR UPDATE`), chaque ligne reçue crée un mouvement `IN` lié à `purchaseOrderLineId` via le même lot (`executeBatch`) que les autres entrées (période, verrous, valorisation, audit). Le coût unitaire de la ligne est converti au taux de la devise du bon à la date du mouvement. Quantité cumulée supérieure à la commande : `422`. Réception d'un brouillon, annulé ou déjà reçu : `409`.
+- Limites : la modification d'un brouillon remplace toutes les lignes (pas d'historique de lignes) ; la concurrence de deux réceptions est testée (10 réceptions de 1 sur un bon de 5 : 5 réussies).

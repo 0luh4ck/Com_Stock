@@ -30,6 +30,7 @@ export interface NewMovement extends LevelKey {
   readonly note: string | null;
   readonly partyId: string | null;
   readonly inventorySessionId: string | null;
+  readonly purchaseOrderLineId: string | null;
   readonly createdById: string;
 }
 

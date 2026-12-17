@@ -12,6 +12,7 @@ export interface PlannedMovement {
   readonly reference: string | null;
   readonly note: string | null;
   readonly inventorySessionId?: string | undefined;
+  readonly purchaseOrderLineId?: string | undefined;
 }
 
 export interface MovementBatch {

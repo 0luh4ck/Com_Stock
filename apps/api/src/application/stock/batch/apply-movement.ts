@@ -43,6 +43,7 @@ function toNewMovement(step: MovementStep, planned: PlannedMovement, priced: Pri
   return {
     ...planned,
     inventorySessionId: planned.inventorySessionId ?? null,
+    purchaseOrderLineId: planned.purchaseOrderLineId ?? null,
     quantity,
     unitCost,
     currencyCode,
