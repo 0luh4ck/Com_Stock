@@ -22,7 +22,7 @@ it('affiche tout le menu à l’administrateur', () => {
   expect(labels).toEqual(
     expect.arrayContaining(['Utilisateurs', 'Journal d’audit', 'Valorisation']),
   );
-  expect(labels).toHaveLength(13);
+  expect(labels).toHaveLength(14);
 });
 
 it('masque audit, utilisateurs et valorisation au magasinier', () => {

@@ -1,6 +1,7 @@
 import type { RouteObject } from 'react-router-dom';
 import { RequirePermission } from '@/components/require-permission';
 import { SettingsPage } from '@/pages/settings-page';
+import { ImportPage } from '@/pages/import-page';
 import { PeriodsPage } from '@/pages/periods-page';
 import { AuditPage } from '@/pages/resource-pages';
 import { UsersPage } from '@/pages/users-page';
@@ -12,6 +13,10 @@ export const ADMIN_ROUTES: readonly RouteObject[] = [
   {
     element: <RequirePermission permission="EXPORT_REPORTS" />,
     children: [{ path: 'valorisation', element: <ValuationPage /> }],
+  },
+  {
+    element: <RequirePermission permission="CATALOG_IMPORT" />,
+    children: [{ path: 'import', element: <ImportPage /> }],
   },
   {
     element: <RequirePermission permission="AUDIT_READ" />,

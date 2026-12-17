@@ -1,6 +1,6 @@
 import { currencySchema, settingSchema } from '@stock/shared';
 import { DataTable, type Column } from '@/components/data/data-table';
-import { useArrayList } from '@/lib/api/array-list';
+import { useArrayList } from '@/lib/api/queries/array-list';
 
 type SettingRow = { readonly key: string; readonly value: string };
 type CurrencyRow = {

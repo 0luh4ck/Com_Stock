@@ -115,6 +115,15 @@ Légende : `[ ]` à faire, `[x]` fait et prouvé (date, commit, résultat de `pn
 - Preuves (2026-12-17) : `pnpm verify` vert (typecheck, lint, check:limits, 76 fichiers / 376 tests dont 12 fichiers / 41 tests `web`). Tests de composants : menu par rôle (ADMIN 13 entrées ; MAGASINIER sans audit, utilisateurs ni valorisation ; AUDITEUR avec audit et valorisation sans mouvements), accès direct refusé sans permission, liste paginée sans paramètre de recherche indu, formatage des cellules, clôture refusée hors bornes puis envoyée seulement après confirmation. Le refus côté API de chaque route reste prouvé par les tests RBAC des phases 2 à 8.
 - Non prouvé : parcours cliqué dans un navigateur (D-039). Limites : D-041.
 
-## Phases 12 et 13
+## Phase 12 — Import catalogue CSV / Excel (livrée sur `develop`, `pnpm verify` vert)
 
-Détaillées au démarrage de chaque phase (`README.md` §F).
+- [x] 12.1 Domaine : lecteur CSV sans dépendance (guillemets, CRLF, BOM), détection du type réel (signature zip, NUL, UTF-8 strict), règles de ligne (Zod partagé, doublons, formules, colonnes)
+- [x] 12.2 Application et infrastructure : un import = une transaction (validation complète, SKU existants `409`, insertion par `unnest`, audit `PRODUCTS_IMPORTED`) ; lecteur Excel (`exceljs`, cellules de formule refusées)
+- [x] 12.3 Route `POST /imports/products?filename=` (`CATALOG_IMPORT`, corps binaire 20 Mo, authentification avant lecture du corps)
+- [x] 12.4 Écran « Import » (fichier, erreurs par ligne) réservé à `CATALOG_IMPORT`
+- Preuves (2026-12-17) : `pnpm verify` vert (typecheck, lint, check:limits, 83 fichiers / 399 tests). Import de **50 000 lignes** réussi en 1,5 s (inclut la connexion) avec 50 000 produits en base et l'entrée d'audit ; fichier piégé rejeté sans écriture : formule CSV `=cmd|...` (`422`, ligne et colonne), formule Excel, extension falsifiée dans les deux sens, extension `.exe`, NUL, UTF-8 invalide, plus de 20 Mo (`413`), plus de 100 000 lignes (`422`) ; colonne inconnue ou absente, SKU en double, unité inconnue, TVA hors bornes listés ensemble ; SKU existant sans tenir compte de la casse et code-barres en double `409` ; RBAC (magasinier et auditeur `403`, anonyme `401`). Serveur réel : import `curl` de 2 lignes `201`, fichier piégé `422`, sans jeton `401` (les 2 produits de test ont été supprimés de la base de développement).
+- Non prouvé : le parcours cliqué de l'écran dans un navigateur (D-039). Limites : D-042.
+
+## Phase 13
+
+Détaillée au démarrage de la phase (`README.md` §F).

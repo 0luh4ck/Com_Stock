@@ -4,6 +4,7 @@ import type { DocumentStore } from '../documents/document-ports.js';
 import type { AuditRepository } from '../audit/audit-ports.js';
 import type { RefreshTokenRepository } from '../auth/auth-ports.js';
 import type { PartyStore, ProductStore, UnitStore } from '../catalog/catalog-ports.js';
+import type { ProductImportStore } from '../imports/import-ports.js';
 import type { InventoryLineStore, InventoryStore } from '../inventory/inventory-ports.js';
 import type { PurchaseOrderStore } from '../purchasing/purchasing-ports.js';
 import type { LocationStore, WarehouseStore } from '../locations/location-ports.js';
@@ -39,6 +40,7 @@ export interface TransactionContext {
   readonly alerts: AlertStore;
   readonly documents: DocumentStore;
   readonly dashboard: DashboardStore;
+  readonly productImports: ProductImportStore;
   readonly events: EventPublisher;
 }
 
