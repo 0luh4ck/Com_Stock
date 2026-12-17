@@ -106,6 +106,15 @@ Légende : `[ ]` à faire, `[x]` fait et prouvé (date, commit, résultat de `pn
 - Deux défauts attrapés par les tests : la validation d'une entrée ne signalait pas le coût manquant (raffinement Zod non exécuté après une erreur) ; `cmdk` filtrait côté client les résultats déjà filtrés par le serveur (`shouldFilter={false}`).
 - Non prouvé : le parcours cliqué réception, sortie, alerte dans un navigateur (Chromium bloqué, voir D-039) ; le scan caméra n'est pas implémenté. Limites : D-040.
 
-## Phases 11 à 13
+## Phase 11 — Écrans métier II (livrée sur `develop`, `pnpm verify` vert)
+
+- [x] 11.1 Composants génériques : `ResourcePage` / `DataTable` pilotés par une configuration déclarative (champ, nature, libellés), formatage des cellules, pagination serveur
+- [x] 11.2 Écrans : inventaires, achats, tiers, périodes, journal d'audit, utilisateurs, paramètres (réglages et devises), valorisation (export PDF / Excel authentifié)
+- [x] 11.3 Contrôle d'accès à l'affichage : menu filtré par la matrice de `@stock/shared`, garde de route par permission (`RequirePermission`)
+- [x] 11.4 Clôture d'une période (ADMIN) avec fenêtre de confirmation
+- Preuves (2026-12-17) : `pnpm verify` vert (typecheck, lint, check:limits, 76 fichiers / 376 tests dont 12 fichiers / 41 tests `web`). Tests de composants : menu par rôle (ADMIN 13 entrées ; MAGASINIER sans audit, utilisateurs ni valorisation ; AUDITEUR avec audit et valorisation sans mouvements), accès direct refusé sans permission, liste paginée sans paramètre de recherche indu, formatage des cellules, clôture refusée hors bornes puis envoyée seulement après confirmation. Le refus côté API de chaque route reste prouvé par les tests RBAC des phases 2 à 8.
+- Non prouvé : parcours cliqué dans un navigateur (D-039). Limites : D-041.
+
+## Phases 12 et 13
 
 Détaillées au démarrage de chaque phase (`README.md` §F).
