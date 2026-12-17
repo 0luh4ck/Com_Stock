@@ -1,4 +1,4 @@
-import { StatCard } from '@/components/stat-card';
+import { StatCard } from '@/components/data/stat-card';
 import { useDashboard } from '@/features/dashboard/api/dashboard-api';
 import { formatMoney } from '@/lib/format';
 

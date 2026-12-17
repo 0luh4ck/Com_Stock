@@ -1,12 +1,11 @@
 import type { Product } from '@stock/shared';
-import { DataTable, type Column } from '@/components/data-table';
-import { formatQuantity } from '@/lib/format';
+import { DataTable, type Column } from '@/components/data/data-table';
 
 const COLUMNS: readonly Column<Product>[] = [
-  { header: 'SKU', cell: (product) => product.sku, mono: true },
-  { header: 'Désignation', cell: (product) => product.name },
-  { header: 'Code-barres', cell: (product) => product.barcode ?? '—', mono: true },
-  { header: 'Seuil', cell: (product) => formatQuantity(product.minStock), numeric: true },
+  { header: 'SKU', field: 'sku', kind: 'code' },
+  { header: 'Désignation', field: 'name' },
+  { header: 'Code-barres', field: 'barcode', kind: 'code' },
+  { header: 'Seuil', field: 'minStock', kind: 'quantity' },
 ];
 
 export function ProductsTable({ items }: { readonly items: readonly Product[] }) {

@@ -1,0 +1,18 @@
+import { PageSection } from '@/components/page-section';
+import { CurrenciesTable, SettingsTable } from '@/features/settings/components/settings-tables';
+
+export function SettingsPage() {
+  return (
+    <>
+      <h1 className="text-2xl">Paramètres</h1>
+      <div className="mt-4 flex flex-col gap-8">
+        <PageSection id="settings-title" title="Général">
+          <SettingsTable />
+        </PageSection>
+        <PageSection id="currencies-title" title="Devises">
+          <CurrenciesTable />
+        </PageSection>
+      </div>
+    </>
+  );
+}

@@ -12,3 +12,9 @@ export function formatQuantity(value: string): string {
 export function formatMoney(value: string): string {
   return moneyFormat.format(Number(value));
 }
+
+const dateTimeFormat = new Intl.DateTimeFormat('fr-FR', { dateStyle: 'short', timeStyle: 'short' });
+
+export function formatDateTime(value: string | null): string {
+  return value === null ? '—' : dateTimeFormat.format(new Date(value));
+}
