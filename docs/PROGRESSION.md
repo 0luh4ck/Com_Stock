@@ -96,6 +96,16 @@ Légende : `[ ]` à faire, `[x]` fait et prouvé (date, commit, résultat de `pn
 - Non prouvé : le parcours cliqué complet dans un navigateur (Chromium snap bloqué dans cet environnement, voir D-039) ; capture du tableau de bord et vue mobile non réalisées.
 - Limites : D-039.
 
-## Phases 10 à 13
+## Phase 10 — Écrans métier I (livrée sur `develop`, `pnpm verify` vert)
+
+- [x] 10.1 API : `GET /dashboard` (valeur du stock réservée aux rôles avec `REPORT_READ`, alertes ouvertes, ruptures), recherche produit par code-barres, recherche d'emplacement par code ou nom
+- [x] 10.2 Tableau de bord, listes produits et emplacements (recherche et pagination serveur), alertes
+- [x] 10.3 Mouvements : formulaires entrée et sortie (sélecteurs filtrés côté serveur, erreurs reliées par `aria-describedby`)
+- [x] 10.4 Palette `Ctrl+K` (recherche serveur produits et emplacements), cloche d'alertes, flux SSE authentifié (`@microsoft/fetch-event-source`), détecteur de douchette
+- Preuves (2026-12-17) : `pnpm verify` vert (typecheck, lint, check:limits, 72 fichiers / 365 tests dont 8 fichiers / 30 tests `web`). Tests API : compteurs du tableau de bord, valeur masquée au magasinier, `401`, recherche par code-barres et par code d'emplacement, Swagger = routes. Tests de composants : formulaire vide refusé avec erreurs reliées, entrée envoyée avec coût, sortie sans coût et quantité nulle refusée, palette ouverte et fermée par `Ctrl+K` avec requête serveur, détecteur de douchette (rapide, lent, trop court, remise à zéro). Serveur réel : connexion, `GET /dashboard` `200` avec les chiffres de la base de développement, `/produits` servi en HTML.
+- Deux défauts attrapés par les tests : la validation d'une entrée ne signalait pas le coût manquant (raffinement Zod non exécuté après une erreur) ; `cmdk` filtrait côté client les résultats déjà filtrés par le serveur (`shouldFilter={false}`).
+- Non prouvé : le parcours cliqué réception, sortie, alerte dans un navigateur (Chromium bloqué, voir D-039) ; le scan caméra n'est pas implémenté. Limites : D-040.
+
+## Phases 11 à 13
 
 Détaillées au démarrage de chaque phase (`README.md` §F).

@@ -12,6 +12,7 @@ function productWhere(query: ProductListQuery): Prisma.ProductWhereInput {
         OR: [
           { sku: { contains: search, mode: 'insensitive' as const } },
           { name: { contains: search, mode: 'insensitive' as const } },
+          { barcode: { contains: search, mode: 'insensitive' as const } },
         ],
       }
     : {};

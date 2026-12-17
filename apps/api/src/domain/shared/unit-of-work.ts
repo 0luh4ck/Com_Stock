@@ -1,4 +1,5 @@
 import type { AlertStore } from '../alerts/alert-ports.js';
+import type { DashboardStore } from '../dashboard/dashboard-ports.js';
 import type { DocumentStore } from '../documents/document-ports.js';
 import type { AuditRepository } from '../audit/audit-ports.js';
 import type { RefreshTokenRepository } from '../auth/auth-ports.js';
@@ -37,6 +38,7 @@ export interface TransactionContext {
   readonly purchaseOrders: PurchaseOrderStore;
   readonly alerts: AlertStore;
   readonly documents: DocumentStore;
+  readonly dashboard: DashboardStore;
   readonly events: EventPublisher;
 }
 
