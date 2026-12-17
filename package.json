@@ -7,15 +7,21 @@
     "node": ">=22"
   },
   "scripts": {
-    "typecheck": "tsc --noEmit -p tsconfig.json",
+    "typecheck": "pnpm --filter @stock/api db:generate && tsc --noEmit -p tsconfig.json",
     "lint": "eslint .",
     "format": "prettier --write .",
     "format:check": "prettier --check .",
     "check:limits": "tsx scripts/check-limits.ts",
     "test": "vitest run",
-    "test:unit": "vitest run --dir apps/api/tests/unit --dir packages",
-    "test:integration": "vitest run --dir apps/api/tests/integration",
-    "verify": "pnpm typecheck && pnpm lint && pnpm check:limits && pnpm test"
+    "test:unit": "vitest run --project unit",
+    "test:integration": "vitest run --project integration",
+    "verify": "pnpm typecheck && pnpm lint && pnpm check:limits && pnpm test",
+    "env:init": "tsx scripts/env-init.ts",
+    "db:up": "docker compose up -d --wait postgres",
+    "db:down": "docker compose down",
+    "db:migrate": "pnpm --filter @stock/api db:migrate",
+    "db:seed": "pnpm --filter @stock/api db:seed",
+    "db:reset": "pnpm --filter @stock/api db:reset"
   },
   "devDependencies": {
     "@eslint/js": "^10.0.1",

@@ -1,0 +1,75 @@
+model PurchaseOrder {
+  id           String              @id @default(uuid(7)) @db.Uuid
+  number       String              @unique
+  supplierId   String              @map("supplier_id") @db.Uuid
+  currencyCode String              @map("currency_code")
+  status       PurchaseOrderStatus @default(DRAFT)
+  orderedAt    DateTime?           @map("ordered_at") @db.Timestamptz(3)
+  expectedAt   DateTime?           @map("expected_at") @db.Timestamptz(3)
+  createdById  String              @map("created_by_id") @db.Uuid
+  createdAt    DateTime            @default(now()) @map("created_at") @db.Timestamptz(3)
+  updatedAt    DateTime            @updatedAt @map("updated_at") @db.Timestamptz(3)
+  supplier     Party               @relation(fields: [supplierId], references: [id], onDelete: Restrict)
+  currency     Currency            @relation(fields: [currencyCode], references: [code], onDelete: Restrict)
+  createdBy    User                @relation(fields: [createdById], references: [id], onDelete: Restrict)
+
+  lines PurchaseOrderLine[]
+
+  @@index([status])
+  @@map("purchase_orders")
+}
+
+model PurchaseOrderLine {
+  id               String        @id @default(uuid(7)) @db.Uuid
+  orderId          String        @map("order_id") @db.Uuid
+  productId        String        @map("product_id") @db.Uuid
+  quantityOrdered  Decimal       @map("quantity_ordered") @db.Decimal(18, 3)
+  quantityReceived Decimal       @default(0) @map("quantity_received") @db.Decimal(18, 3)
+  unitCost         Decimal       @map("unit_cost") @db.Decimal(18, 4)
+  order            PurchaseOrder @relation(fields: [orderId], references: [id], onDelete: Restrict)
+  product          Product       @relation(fields: [productId], references: [id], onDelete: Restrict)
+
+  movements StockMovement[]
+
+  @@index([orderId])
+  @@map("purchase_order_lines")
+}
+
+model InventorySession {
+  id            String          @id @default(uuid(7)) @db.Uuid
+  number        String          @unique
+  warehouseId   String          @map("warehouse_id") @db.Uuid
+  locationId    String?         @map("location_id") @db.Uuid
+  status        InventoryStatus @default(DRAFT)
+  createdById   String          @map("created_by_id") @db.Uuid
+  validatedById String?         @map("validated_by_id") @db.Uuid
+  startedAt     DateTime?       @map("started_at") @db.Timestamptz(3)
+  validatedAt   DateTime?       @map("validated_at") @db.Timestamptz(3)
+  createdAt     DateTime        @default(now()) @map("created_at") @db.Timestamptz(3)
+  warehouse     Warehouse       @relation(fields: [warehouseId], references: [id], onDelete: Restrict)
+  location      Location?       @relation(fields: [locationId], references: [id], onDelete: Restrict)
+  createdBy     User            @relation("InventoryCreatedBy", fields: [createdById], references: [id], onDelete: Restrict)
+  validatedBy   User?           @relation("InventoryValidatedBy", fields: [validatedById], references: [id], onDelete: Restrict)
+
+  lines     InventoryLine[]
+  movements StockMovement[]
+
+  @@index([status])
+  @@map("inventory_sessions")
+}
+
+model InventoryLine {
+  id                  String           @id @default(uuid(7)) @db.Uuid
+  sessionId           String           @map("session_id") @db.Uuid
+  productId           String           @map("product_id") @db.Uuid
+  locationId          String           @map("location_id") @db.Uuid
+  theoreticalQuantity Decimal          @map("theoretical_quantity") @db.Decimal(18, 3)
+  countedQuantity     Decimal?         @map("counted_quantity") @db.Decimal(18, 3)
+  varianceQuantity    Decimal?         @map("variance_quantity") @db.Decimal(18, 3)
+  session             InventorySession @relation(fields: [sessionId], references: [id], onDelete: Restrict)
+  product             Product          @relation(fields: [productId], references: [id], onDelete: Restrict)
+  location            Location         @relation(fields: [locationId], references: [id], onDelete: Restrict)
+
+  @@unique([sessionId, productId, locationId])
+  @@map("inventory_lines")
+}

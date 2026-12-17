@@ -1,0 +1,109 @@
+model User {
+  id               String    @id @default(uuid(7)) @db.Uuid
+  email            String
+  passwordHash     String    @map("password_hash")
+  displayName      String    @map("display_name")
+  role             Role
+  isActive         Boolean   @default(true) @map("is_active")
+  failedLoginCount Int       @default(0) @map("failed_login_count")
+  lockedUntil      DateTime? @map("locked_until") @db.Timestamptz(3)
+  lastLoginAt      DateTime? @map("last_login_at") @db.Timestamptz(3)
+  createdAt        DateTime  @default(now()) @map("created_at") @db.Timestamptz(3)
+  updatedAt        DateTime  @updatedAt @map("updated_at") @db.Timestamptz(3)
+  deletedAt        DateTime? @map("deleted_at") @db.Timestamptz(3)
+
+  refreshTokens      RefreshToken[]
+  auditLogs          AuditLog[]
+  exchangeRates      ExchangeRate[]
+  closedPeriods      Period[]
+  stockMovements     StockMovement[]
+  purchaseOrders     PurchaseOrder[]
+  inventoryCreated   InventorySession[] @relation("InventoryCreatedBy")
+  inventoryValidated InventorySession[] @relation("InventoryValidatedBy")
+
+  @@map("users")
+}
+
+model RefreshToken {
+  id         String    @id @default(uuid(7)) @db.Uuid
+  userId     String    @map("user_id") @db.Uuid
+  familyId   String    @map("family_id") @db.Uuid
+  tokenHash  String    @unique @map("token_hash")
+  expiresAt  DateTime  @map("expires_at") @db.Timestamptz(3)
+  rotatedAt  DateTime? @map("rotated_at") @db.Timestamptz(3)
+  revokedAt  DateTime? @map("revoked_at") @db.Timestamptz(3)
+  lastUsedAt DateTime? @map("last_used_at") @db.Timestamptz(3)
+  createdAt  DateTime  @default(now()) @map("created_at") @db.Timestamptz(3)
+  user       User      @relation(fields: [userId], references: [id], onDelete: Restrict)
+
+  @@index([userId])
+  @@index([familyId])
+  @@map("refresh_tokens")
+}
+
+model AuditLog {
+  id         String   @id @default(uuid(7)) @db.Uuid
+  occurredAt DateTime @default(now()) @map("occurred_at") @db.Timestamptz(3)
+  actorId    String?  @map("actor_id") @db.Uuid
+  action     String
+  entityType String   @map("entity_type")
+  entityId   String?  @map("entity_id")
+  before     Json?
+  after      Json?
+  ipAddress  String?  @map("ip_address")
+  actor      User?    @relation(fields: [actorId], references: [id], onDelete: Restrict)
+
+  @@index([occurredAt])
+  @@index([entityType, entityId])
+  @@index([actorId])
+  @@map("audit_logs")
+}
+
+model Setting {
+  key       String   @id
+  value     String
+  updatedAt DateTime @updatedAt @map("updated_at") @db.Timestamptz(3)
+
+  @@map("settings")
+}
+
+model Currency {
+  code        String          @id
+  name        String
+  decimals    Int
+  isReference Boolean         @default(false) @map("is_reference")
+  isActive    Boolean         @default(true) @map("is_active")
+  rates       ExchangeRate[]
+  parties     Party[]
+  movements   StockMovement[]
+  orders      PurchaseOrder[]
+
+  @@map("currencies")
+}
+
+model ExchangeRate {
+  id            String   @id @default(uuid(7)) @db.Uuid
+  currencyCode  String   @map("currency_code")
+  rate          Decimal  @db.Decimal(18, 8)
+  effectiveFrom DateTime @map("effective_from") @db.Timestamptz(3)
+  createdById   String   @map("created_by_id") @db.Uuid
+  createdAt     DateTime @default(now()) @map("created_at") @db.Timestamptz(3)
+  currency      Currency @relation(fields: [currencyCode], references: [code], onDelete: Restrict)
+  createdBy     User     @relation(fields: [createdById], references: [id], onDelete: Restrict)
+
+  @@unique([currencyCode, effectiveFrom])
+  @@map("exchange_rates")
+}
+
+model Period {
+  id         String       @id @default(uuid(7)) @db.Uuid
+  year       Int
+  month      Int
+  status     PeriodStatus @default(OPEN)
+  closedAt   DateTime?    @map("closed_at") @db.Timestamptz(3)
+  closedById String?      @map("closed_by_id") @db.Uuid
+  closedBy   User?        @relation(fields: [closedById], references: [id], onDelete: Restrict)
+
+  @@unique([year, month])
+  @@map("periods")
+}
