@@ -1,7 +1,7 @@
 import { paginatedSchema } from '@stock/shared';
 import { keepPreviousData, useQuery } from '@tanstack/react-query';
 import type { z } from 'zod';
-import { apiRequest } from './api-client';
+import { apiRequest } from '../api-client';
 import { withQuery, type QueryParams } from './query-string';
 
 export function usePagedList<Item extends z.ZodType>(
