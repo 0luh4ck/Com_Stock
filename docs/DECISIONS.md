@@ -178,3 +178,16 @@ Format : contexte, décision, conséquences.
 ## D-033 — Seuils et alertes
 
 - Décision : la création et la résolution des alertes de seuil, avec diffusion SSE, sont traitées en phase 7 ; la phase 4 n'écrit aucune alerte.
+
+## D-034 — Clôtures mensuelles
+
+- Décision : une période est clôturée par `POST /periods/close` (ADMIN). Seul un mois terminé (strictement antérieur au mois courant UTC) peut l'être (`422`). La clôture doit suivre immédiatement la dernière période clôturée (`409` sinon, y compris pour une période déjà clôturée). Première clôture : refusée (`409`) si des mouvements existent dans des mois antérieurs. La clôture annuelle clôture tous les mois restants de l'année (l'année doit être terminée) ; pas de réouverture en V1.
+- Concurrence : un verrou consultatif PostgreSQL `pg_advisory_xact_lock_shared` est pris par chaque lot de mouvements avant la lecture du statut, et un verrou exclusif par chaque clôture ; une clôture attend donc les mouvements en cours et bloque les suivants. Ce comportement est implémenté mais n'a pas de test de concurrence dédié.
+- Limite : `$queryRaw` ne sait pas désérialiser le type `void` des fonctions de verrou ; `$executeRaw` est utilisé.
+
+## D-035 — Inventaires
+
+- Décision : `DRAFT` → `COUNTING` (le démarrage fige le stock théorique de tous les bacs du périmètre : entrepôt entier, ou sous-arbre d'un emplacement, en une seule instruction SQL) → `VALIDATED`. Un produit absent du stock théorique peut être compté dans le périmètre (théorique 0). Lignes non comptées : ignorées à la validation (aucun ajustement). L'écart (compté − théorique figé) est appliqué au stock courant par des mouvements `ADJUSTMENT_IN` (au coût moyen courant) ou `ADJUSTMENT_OUT`, dans un lot unique qui passe par le même contrôle de période, les mêmes verrous et le même audit que les autres mouvements. Un écart qui rend le stock négatif ou une période clôturée annule toute la validation (`409`), la session reste en comptage.
+- Concurrence : la session est verrouillée (`FOR UPDATE`) pendant les transitions ; deux validations simultanées donnent une réussite et un `409`.
+- Limite : la validation se fait dans une transaction de 10 secondes maximum ; un inventaire de plusieurs milliers de lignes écartées pourrait la dépasser (non mesuré).
+- Numéro d'inventaire : `INV-<année>-<8 caractères d'un UUID>`.

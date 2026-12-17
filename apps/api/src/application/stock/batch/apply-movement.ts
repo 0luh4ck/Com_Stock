@@ -42,6 +42,7 @@ function toNewMovement(step: MovementStep, planned: PlannedMovement, priced: Pri
   const createdById = step.actor.userId;
   return {
     ...planned,
+    inventorySessionId: planned.inventorySessionId ?? null,
     quantity,
     unitCost,
     currencyCode,
