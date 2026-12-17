@@ -151,3 +151,7 @@
 ## 9. Constats
 
 > Section alimentée au fil du projet (règle 0.11). Format : date — constat — règle adoptée.
+
+- 2026-12-17 — Une migration qui dépend d'une extension PostgreSQL échoue sur la base fantôme de `prisma migrate dev` — toute migration qui utilise une extension commence par `CREATE EXTENSION IF NOT EXISTS`.
+- 2026-12-17 — Prisma refuse `migrate reset --force` lancé par un agent sans consentement explicite de l'utilisateur — ne jamais définir la variable de consentement sans accord exprès de l'utilisateur pour l'action concernée.
+- 2026-12-17 — `max-lines-per-function` compte aussi les callbacks anonymes — pas de `describe` englobant plus de 20 lignes ; tests en `it(...)` de premier niveau.
