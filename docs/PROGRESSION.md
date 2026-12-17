@@ -35,7 +35,7 @@ Légende : `[ ]` à faire, `[x]` fait et prouvé (date, commit, résultat de `pn
 - Démarrage réel vérifié : `tsx src/server.ts` écoute sur 127.0.0.1:3000 uniquement ; connexion avec le compte seed réussie.
 - Limites documentées : D-015 à D-018 et D-021.
 
-## Phase 3 — Catalogue et localisation
+## Phase 3 — Catalogue et localisation (livrée : fusion dans `main`, tag `v0.3.0`, 2026-12-17, `pnpm verify` vert sur `develop`)
 
 - [x] 3.1 `packages/shared` : schémas catalogue, emplacements, devises, taux, paramètres (sous-dossiers)
 - [x] 3.2 Domaine et application : CRUD générique, conversions d'unités, règles de nomenclature (cycle, profondeur 5), hiérarchie des emplacements, règles de paramètres et de taux
