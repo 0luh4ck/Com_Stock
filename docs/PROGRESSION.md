@@ -57,7 +57,7 @@ Légende : `[ ]` à faire, `[x]` fait et prouvé (date, commit, résultat de `pn
 - Preuve de sensibilité : retrait temporaire des deux `FOR UPDATE` → les 3 tests de concurrence échouent (mises à jour perdues, deadlocks) ; fichiers restaurés, tout vert.
 - Limites : D-029 à D-033. Alertes de seuil : phase 7. Gestion des clôtures et inventaires (mouvements `ADJUSTMENT`) : phase 5.
 
-## Phase 5 — Inventaires et clôtures
+## Phase 5 — Inventaires et clôtures (livrée : fusion dans `main`, tag `v0.5.0`, 2026-12-17, `pnpm verify` vert sur `develop`)
 
 - [x] 5.1 Clôtures : règles pures d'ordre (mois terminé, suite immédiate, activité antérieure), clôture mensuelle et annuelle, verrou consultatif, liste des périodes
 - [x] 5.2 Inventaires : schémas, règles de transition, gel du stock théorique, comptages, validation avec mouvements `ADJUSTMENT_IN` / `ADJUSTMENT_OUT`, routes `/inventories`
