@@ -28,10 +28,12 @@
     "db:seed:volume": "pnpm --filter @stock/api db:seed:volume",
     "db:reset": "pnpm --filter @stock/api db:reset",
     "db:backup": "bash scripts/backup.sh",
-    "db:restore": "bash scripts/restore.sh"
+    "db:restore": "bash scripts/restore.sh",
+    "test:e2e": "tsx scripts/e2e-prepare.ts && pnpm build && pnpm --filter @stock/web exec playwright test"
   },
   "devDependencies": {
     "@eslint/js": "^10.0.1",
+    "@playwright/test": "^1.66.0",
     "@types/node": "^26.6.12",
     "eslint": "^10.17.0",
     "eslint-config-prettier": "^10.2.0",
