@@ -11,3 +11,5 @@ export * from './identity/auth.js';
 export * from './identity/users.js';
 export * from './locations/locations.js';
 export * from './money/money.js';
+export * from './stock/movement-inputs.js';
+export * from './stock/movement-views.js';
