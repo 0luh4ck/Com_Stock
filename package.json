@@ -7,7 +7,7 @@
     "node": ">=22"
   },
   "scripts": {
-    "typecheck": "pnpm --filter @stock/api db:generate && tsc --noEmit -p tsconfig.json",
+    "typecheck": "pnpm --filter @stock/api db:generate && tsc --noEmit -p tsconfig.json && tsc --noEmit -p apps/web/tsconfig.json",
     "lint": "eslint .",
     "format": "prettier --write .",
     "format:check": "prettier --check .",
@@ -16,6 +16,9 @@
     "test:unit": "vitest run --project unit",
     "test:integration": "vitest run --project integration",
     "verify": "pnpm typecheck && pnpm lint && pnpm check:limits && pnpm test",
+    "dev": "pnpm --parallel --filter @stock/api --filter @stock/web dev",
+    "build": "pnpm --filter @stock/web build",
+    "start": "pnpm build && pnpm --filter @stock/api start",
     "env:init": "tsx scripts/env-init.ts",
     "db:up": "docker compose up -d --wait postgres",
     "db:down": "docker compose down",

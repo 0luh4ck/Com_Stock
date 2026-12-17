@@ -5,5 +5,5 @@
     "types": ["node"]
   },
   "include": ["apps/**/*.ts", "apps/**/*.tsx", "packages/**/*.ts", "scripts/**/*.ts", "*.ts"],
-  "exclude": ["node_modules", "**/node_modules", "**/dist"]
+  "exclude": ["apps/web", "node_modules", "**/node_modules", "**/dist"]
 }

@@ -71,14 +71,14 @@ Légende : `[ ]` à faire, `[x]` fait et prouvé (date, commit, résultat de `pn
 - Preuves (2026-12-17) : `pnpm verify` vert (typecheck, lint, check:limits 100 dossiers, 54 fichiers / 299 tests). Couverts : parcours DRAFT, ORDERED, PARTIAL, RECEIVED avec mouvements liés aux lignes ; dépassement cumulé `422` sans écriture ; annulation (brouillon, commandé, refusée après réception) ; transitions invalides `409` ; fournisseur de mauvais type ou inconnu `422` ; produit en double `400` ; RBAC par rôle (le magasinier réceptionne sans créer) ; `401` sans jeton ; 10 réceptions simultanées sur un bon de 5 : exactement 5 réussies ; Swagger = routes enregistrées.
 - Limites : D-036.
 
-## Phase 7 — Alertes et SSE (livrée sur `develop`, `pnpm verify` vert, PR #1 `develop` vers `main` ouverte le 2026-12-17, en attente de fusion par l'utilisateur)
+## Phase 7 — Alertes et SSE (livrée : `pnpm verify` vert sur `develop`, fusionnée dans `main` par l'utilisateur via la PR #1)
 
 - [x] 7.1 Règles pures d'alerte, port et store Prisma, évaluation dans le moteur de mouvements, `GET /alerts`
 - [x] 7.2 `EventHub` en mémoire, diffusion après validation de la transaction, `GET /events` (SSE authentifié, heartbeat, fermeture propre)
 - Preuves (2026-12-17) : `pnpm verify` vert (typecheck, lint, check:limits 107 dossiers, 58 fichiers / 315 tests). Couverts : ouverture sous le seuil, une seule alerte ouverte par couple, résolution puis réouverture, seuil nul ignoré, seuil d'emplacement prioritaire, sortie refusée sans alerte ; événement SSE `ALERT_OPENED` reçu sur un vrai serveur après une sortie passant sous le seuil, puis `ALERT_RESOLVED` ; heartbeat ; `401` sans jeton ou jeton invalide ; fermeture de l'application avec un flux ouvert ; Swagger = routes enregistrées.
 - Limites : D-037.
 
-## Phase 8 — Documents et codes-barres (livrée sur `develop`, `pnpm verify` vert ; dans la PR #1 vers `main`)
+## Phase 8 — Documents et codes-barres (livrée : `pnpm verify` vert sur `develop` ; PR #2 vers `main`)
 
 - [x] 8.1 Modèle de tableau, bons de réception et de livraison, rapport d'inventaire, état de valorisation (fonctions pures), neutralisation des formules
 - [x] 8.2 Rendus PDF (`pdfkit`), Excel (`exceljs`) et étiquettes PNG Code 128 / QR (`bwip-js`)
@@ -86,6 +86,16 @@ Légende : `[ ]` à faire, `[x]` fait et prouvé (date, commit, résultat de `pn
 - Preuves (2026-12-17) : `pnpm verify` vert (typecheck, lint, check:limits, 63 fichiers / 331 tests). Fichiers générés puis relus dans les tests : PDF relu avec `pdfjs-dist` (titre, SKU), Excel relu avec `exceljs` (titre, en-têtes, ligne de données, nombre de lignes, valeur totale, écart d'inventaire `-3`), PNG vérifiés par leur signature, Code 128 différent de QR ; formule `=cmd|calc` neutralisée ; `404` référence inconnue ou mauvais type, `400` format ou type inconnu ; RBAC (magasinier refusé sur les rapports, autorisé sur les bons) ; `401` sans jeton ; Swagger = routes enregistrées.
 - Limites : D-038.
 
-## Phases 9 à 13
+## Phase 9 — Fondations frontend (livrée sur `develop`, `pnpm verify` vert)
+
+- [x] 9.1 `apps/web` : Vite, React, Tailwind, shadcn/ui (CLI), polices auto-hébergées, jetons de la charte, `docs/DESIGN.md`, thème clair / sombre persisté
+- [x] 9.2 Client API typé (schémas `@stock/shared`), jeton en mémoire, renouvellement partagé sur `401`, session restaurée par le cookie de refresh
+- [x] 9.3 Routes protégées, mise en page (barre latérale, tiroir mobile, barre supérieure, menu du profil), page de connexion, page 404
+- [x] 9.4 Scripts `pnpm dev`, `build`, `start` ; Fastify sert `apps/web/dist`
+- Preuves (2026-12-17) : `pnpm verify` vert (typecheck API et web, lint, check:limits, 68 fichiers / 352 tests dont 5 fichiers / 20 tests `web`). Contrastes AA : 16 couples texte à 4,5:1 et 3 couples composants à 3:1 par thème, tous validés par test. Connexion réelle contre l'API : `login` puis `refresh` avec cookie, `200` (curl sur `pnpm start`). Captures Firefox de la page de connexion en clair et en sombre relues (Inter chargée, jetons appliqués). Tests de composants : formulaire de connexion (erreurs reliées par `aria-describedby`, e-mail normalisé, message identique en cas d'échec, serveur injoignable), garde de routes, bascule et persistance du thème, client API (renouvellement, fusion des renouvellements, `ApiError`, `NETWORK`).
+- Non prouvé : le parcours cliqué complet dans un navigateur (Chromium snap bloqué dans cet environnement, voir D-039) ; capture du tableau de bord et vue mobile non réalisées.
+- Limites : D-039.
+
+## Phases 10 à 13
 
 Détaillées au démarrage de chaque phase (`README.md` §F).
