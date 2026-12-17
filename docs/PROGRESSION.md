@@ -11,7 +11,7 @@ Légende : `[ ]` à faire, `[x]` fait et prouvé (date, commit, résultat de `pn
 - [x] 0.5 `scripts/check-limits.ts`
 - [x] 0.6 Vitest
 - [x] 0.7 Preuve : `pnpm verify` vert (typecheck, lint, check:limits, 2 tests) ; `check:limits` a échoué (code 1) sur un fichier avec commentaire et 6 fonctions, fichier supprimé, `verify` de nouveau vert (2026-12-17)
-- [ ] Fusion `develop` vers `main`, tag `v0.0.0`
+- [x] Fusion `develop` vers `main`, tag `v0.0.0` (2026-12-17, `pnpm verify` vert sur `develop`)
 
 ## Phases 1 à 13
 
