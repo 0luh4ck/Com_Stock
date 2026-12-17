@@ -46,7 +46,7 @@ Légende : `[ ]` à faire, `[x]` fait et prouvé (date, commit, résultat de `pn
 - Volumétrie mesurée sur la base de développement (50 000 produits, 200 000 mouvements), serveur réel, 100 requêtes par URL, p95 : `/products?page=1&pageSize=50` 61 ms ; recherche `q=` 15 à 17 ms ; `/products?page=500&pageSize=100&sortBy=name` **292,6 ms** (limite de 300 ms presque atteinte, pas d'index B-tree sur la désignation) ; `/locations`, `/warehouses`, `/parties` moins de 10 ms. La recherche `Ctrl+K` s'appuie sur la recherche `q=`.
 - Limites : D-022 à D-028 ; le test de pagination sur 50 000 produits est une mesure manuelle, pas un test automatisé.
 
-## Phase 4 — Mouvements et verrous
+## Phase 4 — Mouvements et verrous (livrée : fusion dans `main`, tag `v0.4.0`, 2026-12-17, `pnpm verify` vert sur `develop`)
 
 - [x] 4.1 Schémas partagés des mouvements et niveaux, codes d'erreur `STOCK_INSUFFICIENT` et `PERIOD_CLOSED`
 - [x] 4.2 Domaine : règles de niveau (stock non négatif), dates, PUMP, FIFO ; ports de stock
