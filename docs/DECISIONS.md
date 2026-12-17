@@ -25,3 +25,15 @@ Format : contexte, décision, conséquences.
 - Contexte : le dépôt ignore `do_not_push/`, qui contient les exemplaires d'origine de `CLAUDE.md`, `README.md` et `REGLES.md`.
 - Décision : les trois fichiers sont copiés à la racine et versionnés ; `do_not_push/` reste ignoré et n'est plus modifié.
 - Conséquences : la racine fait foi.
+
+## D-005 — TypeScript 5.x et non 7
+
+- Contexte : `typescript@7` (compilateur natif) n'expose plus l'API JavaScript (`createSourceFile`, `forEachChild`...) utilisée par `scripts/check-limits.ts` et par `typescript-eslint`.
+- Décision : épingler `typescript@5` dans `devDependencies`.
+- Conséquences : à réexaminer quand `typescript-eslint` supportera officiellement TypeScript 7.
+
+## D-006 — Périmètre de `check-limits` et des limites
+
+- Contexte : `REGLES.md` §0.6 cite `apps/*/src`, `apps/*/tests` et `packages/*/src`.
+- Décision : les contrôles couvrent aussi `packages/*/tests`, pour que les tests du paquet partagé respectent les mêmes limites.
+- Conséquences : périmètre plus strict, jamais plus permissif. Exclusions : `components/ui`, `generated`, `node_modules`, `dist`.

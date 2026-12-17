@@ -1,2 +1,6 @@
 do_not_push/
-
+node_modules/
+dist/
+coverage/
+.env
+.env.local
