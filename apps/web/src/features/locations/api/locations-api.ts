@@ -1,7 +1,7 @@
 import { locationSchema, paginatedSchema } from '@stock/shared';
 import { keepPreviousData, useQuery } from '@tanstack/react-query';
 import { apiRequest } from '@/lib/api/api-client';
-import { withQuery } from '@/lib/api/query-string';
+import { withQuery } from '@/lib/api/queries/query-string';
 
 const locationPageSchema = paginatedSchema(locationSchema);
 

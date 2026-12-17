@@ -1,6 +1,6 @@
 import type { z } from 'zod';
 import { useListSearch } from '@/hooks/use-list-search';
-import { usePagedList } from '@/lib/api/paged-list';
+import { usePagedList } from '@/lib/api/queries/paged-list';
 
 export function useResourceList<Item extends z.ZodType>(
   path: string,
