@@ -1,7 +1,7 @@
 import type { Writable } from 'node:stream';
 import Fastify, { type FastifyInstance } from 'fastify';
 import { serializerCompiler, validatorCompiler } from 'fastify-type-provider-zod';
-import { createRouteServices } from './composition.js';
+import { createRouteServices } from './composition/route-services.js';
 import type { Clock } from './domain/shared/clock.js';
 import type { AppConfig } from './infrastructure/config/app-config.js';
 import type { PrismaClient } from './infrastructure/generated/prisma/client.js';

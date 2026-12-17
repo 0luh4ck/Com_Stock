@@ -1,6 +1,6 @@
 import { expect, it } from 'vitest';
-import { hasPermission, type Permission } from '../src/permissions.js';
-import { ROLES, type Role } from '../src/roles.js';
+import { hasPermission, type Permission } from '../src/access/permissions.js';
+import { ROLES, type Role } from '../src/access/roles.js';
 
 const MATRIX: ReadonlyArray<readonly [Permission, Record<Role, boolean>]> = [
   ['CATALOG_READ', { ADMIN: true, MANAGER: true, STOREKEEPER: true, AUDITOR: true }],
