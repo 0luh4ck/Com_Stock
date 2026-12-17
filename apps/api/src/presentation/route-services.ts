@@ -1,0 +1,26 @@
+import type { preHandlerAsyncHookHandler } from 'fastify';
+import type { createLoginUseCase } from '../application/auth/login.use-case.js';
+import type { createLogoutUseCase } from '../application/auth/logout.use-case.js';
+import type { createRefreshUseCase } from '../application/auth/refresh.use-case.js';
+import type { createListAuditLogsUseCase } from '../application/audit/list-audit-logs.use-case.js';
+import type { createCreateUserUseCase } from '../application/users/create-user.use-case.js';
+import type { createDeleteUserUseCase } from '../application/users/delete-user.use-case.js';
+import type {
+  createGetUserUseCase,
+  createListUsersUseCase,
+} from '../application/users/read-users.use-case.js';
+import type { createUpdateUserUseCase } from '../application/users/update-user.use-case.js';
+
+export interface RouteServices {
+  readonly authenticate: preHandlerAsyncHookHandler;
+  readonly loginRateLimitPerMinute: number;
+  readonly login: ReturnType<typeof createLoginUseCase>;
+  readonly refresh: ReturnType<typeof createRefreshUseCase>;
+  readonly logout: ReturnType<typeof createLogoutUseCase>;
+  readonly getUser: ReturnType<typeof createGetUserUseCase>;
+  readonly listUsers: ReturnType<typeof createListUsersUseCase>;
+  readonly createUser: ReturnType<typeof createCreateUserUseCase>;
+  readonly updateUser: ReturnType<typeof createUpdateUserUseCase>;
+  readonly deleteUser: ReturnType<typeof createDeleteUserUseCase>;
+  readonly listAuditLogs: ReturnType<typeof createListAuditLogsUseCase>;
+}

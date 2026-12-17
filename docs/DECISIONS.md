@@ -77,3 +77,44 @@ Format : contexte, décision, conséquences.
 ## D-013 — Livrables reportés dans leur phase
 
 - `pnpm db:seed:volume` : phase 3 (pagination sur 50 000 produits) ; `pnpm db:backup` / `db:restore` : phase 13 (test de restauration exigé).
+
+## D-014 — Chemin du cookie de refresh
+
+- Contexte : `README.md` §B indique `Path=/api/auth`, alors que le préfixe de l'API est `/api/v1` (§D.4).
+- Décision : `Path=/api/v1/auth`, seul chemin pour lequel le navigateur renvoie réellement le cookie. Attributs : `HttpOnly`, `SameSite=Strict`. Pas de `Secure` : l'application tourne en `http://localhost`.
+- Conséquences : le cookie est envoyé à `/auth/login`, `/auth/refresh`, `/auth/logout` et `/auth/me` uniquement.
+
+## D-015 — Contrôle de l'en-tête Origin
+
+- Contexte : `README.md` §G demande `Origin = WEB_ORIGIN` sur les mutations, mais en mode `pnpm start` l'interface est servie par Fastify (origine `http://localhost:3000`) et Swagger UI envoie sa propre origine.
+- Décision : sur `POST`, `PUT`, `PATCH`, `DELETE`, si `Origin` est présent il doit appartenir à `{WEB_ORIGIN, http://localhost:<API_PORT>, http://127.0.0.1:<API_PORT>}`, sinon `403 FORBIDDEN_ORIGIN`. Une requête sans `Origin` (client non navigateur) est acceptée.
+- Limites : la protection CSRF repose aussi sur `SameSite=Strict` et sur l'access token en en-tête `Authorization` (jamais en cookie). Un client non navigateur n'est pas concerné par la CSRF.
+
+## D-016 — Compte bloqué et anti-énumération
+
+- Décision : un compte bloqué, désactivé, un utilisateur inconnu et un mauvais mot de passe renvoient la même réponse `401 INVALID_CREDENTIALS`. Un hachage factice est calculé pour un utilisateur inconnu afin d'égaliser les temps de réponse. Pendant le blocage (15 minutes), le bon mot de passe est refusé ; les échecs ne prolongent pas le blocage.
+- Limites : le blocage et le motif sont visibles dans le journal d'audit (`ACCOUNT_LOCKED`), pas dans la réponse HTTP. La limite de débit (10 requêtes par minute et par IP) est en mémoire : elle est réinitialisée au redémarrage et ne couvre pas plusieurs processus.
+
+## D-017 — Access token sans état
+
+- Décision : l'access token (JWT HS256, 15 minutes) est vérifié par signature et expiration, sans lecture en base à chaque requête. Le rôle est celui du jeton.
+- Limites : un changement de rôle ou une désactivation ne s'applique aux requêtes en cours qu'à l'expiration du jeton (15 minutes au plus). La désactivation, le changement de mot de passe et la suppression révoquent immédiatement tous les refresh tokens, donc la session ne peut plus être prolongée.
+
+## D-018 — Refresh token : rotation, famille et inactivité
+
+- Décision : jeton opaque de 32 octets aléatoires, stocké sous forme d'empreinte HMAC-SHA256 (clé `JWT_REFRESH_SECRET`). Chaque usage fait tourner le jeton (même famille). Rejouer un jeton déjà tourné ou révoqué révoque toute la famille. Une session inactive plus de 30 minutes entre deux refresh (ou expirée) est refusée et sa famille révoquée.
+- Conséquences : `lastUsedAt` n'est pas utilisé, l'inactivité se mesure depuis la création du dernier jeton émis.
+
+## D-019 — Architecture des routes et limite de 5 fonctions
+
+- Contexte : une propriété fléchée (`handler: async () => ...`) compte comme une fonction (`REGLES.md` §0.7).
+- Décision : une route par fonction avec schémas en constantes de module, au plus deux routes par fichier, agrégateurs séparés ; dépôts Prisma découpés par module dans des sous-dossiers de `infrastructure/database/`.
+- Conséquences : `@typescript-eslint/require-await` est désactivée pour `apps/api/src/presentation/**` uniquement (hooks et plugins Fastify asynchrones sans `await`) ; configuration ESLint, aucun `eslint-disable`.
+
+## D-020 — Secrets et mots de passe dans les tests
+
+- Décision : les secrets JWT et le mot de passe de test sont générés aléatoirement à chaque exécution (`randomBytes`), jamais écrits dans un fichier versionné (`REGLES.md` §5.5). Le débit de connexion est relevé à 1000 par minute dans les tests, sauf le test de limitation.
+
+## D-021 — Erreurs de contrainte unique en concurrence
+
+- Limite : la création d'utilisateur vérifie l'e-mail puis insère ; en cas de course, l'index unique `users_email_lower_key` refuse le doublon et l'erreur est convertie en `409`. Le cas concurrent n'est pas couvert par un test dédié.
