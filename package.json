@@ -1,0 +1,31 @@
+{
+  "name": "gestion-stock-locale",
+  "private": true,
+  "type": "module",
+  "packageManager": "pnpm@10.34.10",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "typecheck": "tsc --noEmit -p tsconfig.json",
+    "lint": "eslint .",
+    "format": "prettier --write .",
+    "format:check": "prettier --check .",
+    "check:limits": "tsx scripts/check-limits.ts",
+    "test": "vitest run",
+    "test:unit": "vitest run --dir apps/api/tests/unit --dir packages",
+    "test:integration": "vitest run --dir apps/api/tests/integration",
+    "verify": "pnpm typecheck && pnpm lint && pnpm check:limits && pnpm test"
+  },
+  "devDependencies": {
+    "@eslint/js": "^10.0.1",
+    "@types/node": "^26.6.12",
+    "eslint": "^10.17.0",
+    "eslint-config-prettier": "^10.2.0",
+    "prettier": "^3.10.3",
+    "tsx": "^4.23.16",
+    "typescript": "^5.9.3",
+    "typescript-eslint": "^8.76.0",
+    "vitest": "^5.1.2"
+  }
+}
