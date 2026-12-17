@@ -2,6 +2,7 @@ import type { AuditRepository } from '../audit/audit-ports.js';
 import type { RefreshTokenRepository } from '../auth/auth-ports.js';
 import type { PartyStore, ProductStore, UnitStore } from '../catalog/catalog-ports.js';
 import type { InventoryLineStore, InventoryStore } from '../inventory/inventory-ports.js';
+import type { PurchaseOrderStore } from '../purchasing/purchasing-ports.js';
 import type { LocationStore, WarehouseStore } from '../locations/location-ports.js';
 import type { CurrencyStore, ExchangeRateStore, SettingStore } from '../money/money-ports.js';
 import type {
@@ -30,6 +31,7 @@ export interface TransactionContext {
   readonly valuations: ValuationStore;
   readonly inventories: InventoryStore;
   readonly inventoryLines: InventoryLineStore;
+  readonly purchaseOrders: PurchaseOrderStore;
 }
 
 export interface UnitOfWork {

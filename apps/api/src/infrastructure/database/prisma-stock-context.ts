@@ -1,6 +1,7 @@
 import type { DatabaseClient } from './database-client.js';
 import { createInventoryLineStore } from './inventory/inventory-line.store.js';
 import { createInventoryStore } from './inventory/inventory.store.js';
+import { createPurchaseOrderStore } from './purchasing/purchase-order.store.js';
 import { createStockLevelStore } from './stock/levels/stock-level.store.js';
 import { createMovementStore } from './stock/movements/movement.store.js';
 import { createPeriodStore } from './stock/periods/period.store.js';
@@ -14,5 +15,6 @@ export function createStockContext(db: DatabaseClient) {
     valuations: createValuationStore(db),
     inventories: createInventoryStore(db),
     inventoryLines: createInventoryLineStore(db),
+    purchaseOrders: createPurchaseOrderStore(db),
   };
 }

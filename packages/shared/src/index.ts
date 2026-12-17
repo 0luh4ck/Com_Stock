@@ -15,3 +15,4 @@ export * from './stock/movement-inputs.js';
 export * from './stock/movement-views.js';
 export * from './periods/periods.js';
 export * from './inventory/inventory.js';
+export * from './purchasing/purchase-orders.js';
