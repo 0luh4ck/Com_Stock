@@ -71,6 +71,13 @@ Légende : `[ ]` à faire, `[x]` fait et prouvé (date, commit, résultat de `pn
 - Preuves (2026-12-17) : `pnpm verify` vert (typecheck, lint, check:limits 100 dossiers, 54 fichiers / 299 tests). Couverts : parcours DRAFT, ORDERED, PARTIAL, RECEIVED avec mouvements liés aux lignes ; dépassement cumulé `422` sans écriture ; annulation (brouillon, commandé, refusée après réception) ; transitions invalides `409` ; fournisseur de mauvais type ou inconnu `422` ; produit en double `400` ; RBAC par rôle (le magasinier réceptionne sans créer) ; `401` sans jeton ; 10 réceptions simultanées sur un bon de 5 : exactement 5 réussies ; Swagger = routes enregistrées.
 - Limites : D-036.
 
-## Phases 7 à 13
+## Phase 7 — Alertes et SSE
+
+- [x] 7.1 Règles pures d'alerte, port et store Prisma, évaluation dans le moteur de mouvements, `GET /alerts`
+- [x] 7.2 `EventHub` en mémoire, diffusion après validation de la transaction, `GET /events` (SSE authentifié, heartbeat, fermeture propre)
+- Preuves (2026-12-17) : `pnpm verify` vert (typecheck, lint, check:limits 107 dossiers, 58 fichiers / 315 tests). Couverts : ouverture sous le seuil, une seule alerte ouverte par couple, résolution puis réouverture, seuil nul ignoré, seuil d'emplacement prioritaire, sortie refusée sans alerte ; événement SSE `ALERT_OPENED` reçu sur un vrai serveur après une sortie passant sous le seuil, puis `ALERT_RESOLVED` ; heartbeat ; `401` sans jeton ou jeton invalide ; fermeture de l'application avec un flux ouvert ; Swagger = routes enregistrées.
+- Limites : D-037.
+
+## Phases 8 à 13
 
 Détaillées au démarrage de chaque phase (`README.md` §F).

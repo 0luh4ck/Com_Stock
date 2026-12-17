@@ -12,4 +12,5 @@ export interface AppConfig {
   readonly inactivityMinutes: number;
   readonly lockout: LockoutConfig;
   readonly loginRateLimitPerMinute: number;
+  readonly sseHeartbeatMilliseconds: number;
 }

@@ -16,3 +16,4 @@ export * from './stock/movement-views.js';
 export * from './periods/periods.js';
 export * from './inventory/inventory.js';
 export * from './purchasing/purchase-orders.js';
+export * from './alerts/alert-views.js';

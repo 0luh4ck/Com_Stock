@@ -1,3 +1,4 @@
+import type { AlertStore } from '../alerts/alert-ports.js';
 import type { AuditRepository } from '../audit/audit-ports.js';
 import type { RefreshTokenRepository } from '../auth/auth-ports.js';
 import type { PartyStore, ProductStore, UnitStore } from '../catalog/catalog-ports.js';
@@ -12,6 +13,7 @@ import type {
   ValuationStore,
 } from '../stock/stock-ports.js';
 import type { UserRepository } from '../users/user-ports.js';
+import type { EventPublisher } from './event-publisher.js';
 
 export interface TransactionContext {
   readonly users: UserRepository;
@@ -32,6 +34,8 @@ export interface TransactionContext {
   readonly inventories: InventoryStore;
   readonly inventoryLines: InventoryLineStore;
   readonly purchaseOrders: PurchaseOrderStore;
+  readonly alerts: AlertStore;
+  readonly events: EventPublisher;
 }
 
 export interface UnitOfWork {

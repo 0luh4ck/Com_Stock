@@ -16,6 +16,7 @@ const envSchema = z.object({
   LOGIN_MAX_FAILURES: positiveInteger(5),
   LOGIN_LOCK_MINUTES: positiveInteger(15),
   LOGIN_RATE_LIMIT_PER_MINUTE: positiveInteger(10),
+  SSE_HEARTBEAT_MILLISECONDS: positiveInteger(15_000),
 });
 
 export class ConfigError extends Error {}
@@ -33,6 +34,7 @@ function toAppConfig(env: z.infer<typeof envSchema>): AppConfig {
     inactivityMinutes: env.SESSION_INACTIVITY_MINUTES,
     lockout: { maxFailures: env.LOGIN_MAX_FAILURES, lockMinutes: env.LOGIN_LOCK_MINUTES },
     loginRateLimitPerMinute: env.LOGIN_RATE_LIMIT_PER_MINUTE,
+    sseHeartbeatMilliseconds: env.SSE_HEARTBEAT_MILLISECONDS,
   };
 }
 

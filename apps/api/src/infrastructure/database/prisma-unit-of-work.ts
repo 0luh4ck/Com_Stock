@@ -1,3 +1,5 @@
+import type { AlertEvent } from '@stock/shared';
+import type { EventPublisher } from '../../domain/shared/event-publisher.js';
 import type { UnitOfWork } from '../../domain/shared/unit-of-work.js';
 import { Prisma, type PrismaClient } from '../generated/prisma/client.js';
 import { createAuditRepository } from './audit/audit.repository.js';
@@ -16,8 +18,9 @@ import { createWarehouseStore } from './warehouses/warehouse.store.js';
 
 const TRANSACTION_TIMEOUT_MILLISECONDS = 10_000;
 
-function createContext(db: DatabaseClient) {
+function createContext(db: DatabaseClient, events: EventPublisher) {
   return {
+    events,
     users: createUserRepository(db),
     refreshTokens: createRefreshTokenRepository(db),
     audit: createAuditRepository(db),
@@ -33,12 +36,20 @@ function createContext(db: DatabaseClient) {
   };
 }
 
-export function createPrismaUnitOfWork(prisma: PrismaClient): UnitOfWork {
+export function createPrismaUnitOfWork(
+  prisma: PrismaClient,
+  publisher: EventPublisher,
+): UnitOfWork {
   return {
-    run: (work) =>
-      prisma.$transaction((tx) => work(createContext(tx)), {
+    run: async (work) => {
+      const pending: AlertEvent[] = [];
+      const events = { publish: (event: AlertEvent) => void pending.push(event) };
+      const result = await prisma.$transaction((tx) => work(createContext(tx, events)), {
         isolationLevel: Prisma.TransactionIsolationLevel.ReadCommitted,
         timeout: TRANSACTION_TIMEOUT_MILLISECONDS,
-      }),
+      });
+      for (const event of pending) publisher.publish(event);
+      return result;
+    },
   };
 }
