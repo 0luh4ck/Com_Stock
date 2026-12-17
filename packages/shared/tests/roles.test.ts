@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { ROLES } from '../src/roles.js';
+import { ROLES } from '../src/access/roles.js';
 
 describe('ROLES', () => {
   it('declare les quatre rôles techniques imposés', () => {

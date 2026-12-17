@@ -29,3 +29,9 @@ export class ForbiddenError extends DomainError {
     super('FORBIDDEN', message);
   }
 }
+
+export class UnprocessableError extends DomainError {
+  constructor(message: string) {
+    super('UNPROCESSABLE', message);
+  }
+}

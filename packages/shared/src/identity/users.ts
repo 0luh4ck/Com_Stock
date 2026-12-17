@@ -1,7 +1,7 @@
 import { z } from 'zod';
 import { emailSchema, passwordSchema } from './auth.js';
-import { paginationShape, sortOrderSchema } from './pagination.js';
-import { ROLES } from './roles.js';
+import { paginationShape, sortOrderSchema } from '../common/pagination.js';
+import { ROLES } from '../access/roles.js';
 
 export const idParamSchema = z.strictObject({ id: z.uuid() });
 

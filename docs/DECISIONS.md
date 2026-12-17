@@ -118,3 +118,40 @@ Format : contexte, décision, conséquences.
 ## D-021 — Erreurs de contrainte unique en concurrence
 
 - Limite : la création d'utilisateur vérifie l'e-mail puis insère ; en cas de course, l'index unique `users_email_lower_key` refuse le doublon et l'erreur est convertie en `409`. Le cas concurrent n'est pas couvert par un test dédié.
+
+## D-022 — Découpage de `packages/shared` en sous-dossiers
+
+- Contexte : la limite de 10 fichiers par dossier est atteinte dès la phase 3.
+- Décision : sous-dossiers `access`, `common`, `identity`, `catalog`, `locations`, `money`, tous réexportés par `src/index.ts`. Les imports externes restent `@stock/shared`.
+- Conséquences : un nouveau module métier ajoute un sous-dossier, pas des fichiers à la racine.
+
+## D-023 — CRUD générique (entités simples)
+
+- Contexte : unités, produits, tiers, entrepôts et emplacements suivent le même cycle (lire, lister, créer, modifier, archiver, auditer).
+- Décision : `EntityStore` (port du domaine), `createEntityUseCases` configuré par `EntityConfig` (crochets `beforeCreate`, `beforeUpdate`, `beforeArchive`) et `registerCrudRoutes` configuré par `CrudSpec`. Les règles propres à chaque entité vivent dans des fichiers `*-guards.ts`. Le corps et la requête sont revalidés par `schema.parse` dans les routes génériques : le typage de `fastify-type-provider-zod` ne s'applique pas à des schémas passés en paramètre générique.
+- Conséquences : un double `parse` (coût négligeable) ; ajouter une entité simple = une config, un store, une spec.
+
+## D-024 — Règles d'archivage et de références
+
+- Décision : un produit en stock ou composant d'un kit actif, un emplacement avec sous-emplacements actifs ou du stock, un entrepôt avec emplacements actifs, une unité utilisée : archivage refusé `409`. Référencer une entité archivée ou inconnue dans une création : `422`. Lecture d'une entité archivée : `404`.
+- Conséquences : conforme à `README.md` §B.
+
+## D-025 — Paramètres, devises et taux
+
+- Décision : trois clés de paramètres (`valuation.method`, `vat.rates`, `currency.reference`). `currency.reference` est immuable (`422`). `valuation.method` est verrouillée dès le premier mouvement (`409`). La devise de référence a un taux implicite de 1 (aucune ligne en base, création d'un taux refusée `422`). Deux taux de même date d'effet pour une devise : `409`. Le taux en vigueur à une date est le plus récent dont la date d'effet est antérieure ou égale.
+- Limites : la verrouillage de la méthode est vérifié par comptage des mouvements dans la même transaction ; le cas concurrent avec un premier mouvement sera couvert en phase 4.
+
+## D-026 — Profondeur de nomenclature
+
+- Décision : un kit a au plus 5 niveaux de composants sous lui (le kit est au niveau 0). Un sixième niveau est refusé `422`. Un composant ne peut être ajouté qu'à un produit marqué kit. Auto-référence, doublon et cycle : `422`.
+
+## D-027 — Authentification avant validation
+
+- Contexte : Fastify exécute la validation du corps avant les hooks `preHandler`, donc un corps invalide sans jeton reçoit `400` et non `401`.
+- Décision : conservé tel quel (cohérent avec la phase 2) ; la réponse `400` ne révèle aucune donnée. Les tests d'absence de jeton envoient donc un corps valide.
+- Limites : à réexaminer en phase 13 (passage des gardes en `preValidation`).
+
+## D-028 — Volumétrie
+
+- Décision : `pnpm db:seed:volume` insère 50 000 produits et 200 000 mouvements `IN` (références `VOL-xxxxxx` et `VOLUME-n`) par SQL `generate_series`, plus les niveaux de stock correspondants, de façon idempotente. Il exige `pnpm db:seed` au préalable.
+- Limites : le tri par désignation n'a pas d'index B-tree ; la liste profonde triée par désignation est la plus lente (voir `docs/PROGRESSION.md`).
