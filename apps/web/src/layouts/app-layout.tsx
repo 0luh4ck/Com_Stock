@@ -1,5 +1,7 @@
 import { useState } from 'react';
 import { Outlet } from 'react-router-dom';
+import { useSession } from '@/features/auth/hooks/session-context';
+import { useAlertStream } from '@/features/alerts/hooks/use-alert-stream';
 import { AppDrawer } from './app-drawer';
 import { AppHeader } from './app-header';
 
@@ -13,6 +15,8 @@ function AppContent() {
 
 export function AppLayout() {
   const [open, setOpen] = useState(false);
+  const { user } = useSession();
+  useAlertStream(user !== null);
   const toggle = (next: boolean) => () => {
     setOpen(next);
   };
