@@ -26,7 +26,7 @@ const updateSchema = {
 
 export function registerCreateUserRoute(app: FastifyInstance, services: RouteServices): void {
   app.withTypeProvider<ZodTypeProvider>().post('/users', {
-    preHandler: userManagerGuards(services),
+    onRequest: userManagerGuards(services),
     schema: createSchema,
     handler: async (request, reply) => {
       const user = await services.createUser(request.body, authenticatedActor(request));
@@ -37,7 +37,7 @@ export function registerCreateUserRoute(app: FastifyInstance, services: RouteSer
 
 export function registerUpdateUserRoute(app: FastifyInstance, services: RouteServices): void {
   app.withTypeProvider<ZodTypeProvider>().patch('/users/:id', {
-    preHandler: userManagerGuards(services),
+    onRequest: userManagerGuards(services),
     schema: updateSchema,
     handler: (request) =>
       services.updateUser(request.params.id, request.body, authenticatedActor(request)),

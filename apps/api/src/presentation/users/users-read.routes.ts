@@ -24,7 +24,7 @@ const getSchema = {
 
 export function registerListUsersRoute(app: FastifyInstance, services: RouteServices): void {
   app.withTypeProvider<ZodTypeProvider>().get('/users', {
-    preHandler: userManagerGuards(services),
+    onRequest: userManagerGuards(services),
     schema: listSchema,
     handler: async (request) => {
       const { page, pageSize } = request.query;
@@ -36,7 +36,7 @@ export function registerListUsersRoute(app: FastifyInstance, services: RouteServ
 
 export function registerGetUserRoute(app: FastifyInstance, services: RouteServices): void {
   app.withTypeProvider<ZodTypeProvider>().get('/users/:id', {
-    preHandler: userManagerGuards(services),
+    onRequest: userManagerGuards(services),
     schema: getSchema,
     handler: (request) => services.getUser(request.params.id),
   });

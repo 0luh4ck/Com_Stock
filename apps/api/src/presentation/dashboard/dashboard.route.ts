@@ -9,7 +9,7 @@ export function registerDashboardRoute(app: FastifyInstance, services: RouteServ
   app.route({
     method: 'GET',
     url: '/dashboard',
-    preHandler: [services.authenticate, requirePermission('CATALOG_READ')],
+    onRequest: [services.authenticate, requirePermission('CATALOG_READ')],
     schema: {
       tags: ['dashboard'],
       security: BEARER_SECURITY,

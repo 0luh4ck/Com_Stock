@@ -30,7 +30,7 @@ export function registerLogoutRoute(app: FastifyInstance, services: RouteService
 
 export function registerMeRoute(app: FastifyInstance, services: RouteServices): void {
   app.withTypeProvider<ZodTypeProvider>().get('/me', {
-    preHandler: services.authenticate,
+    onRequest: services.authenticate,
     schema: meSchema,
     handler: (request) => services.getUser(authenticatedActor(request).userId),
   });

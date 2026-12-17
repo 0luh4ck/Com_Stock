@@ -14,7 +14,7 @@ function registerTransition(
   app.route<{ Params: { id: string } }>({
     method: 'POST',
     url: action.url,
-    preHandler: [services.authenticate, requirePermission('PURCHASE_WRITE')],
+    onRequest: [services.authenticate, requirePermission('PURCHASE_WRITE')],
     schema: {
       tags: ['purchase-orders'],
       security: BEARER_SECURITY,

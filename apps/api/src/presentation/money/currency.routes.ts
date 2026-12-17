@@ -11,7 +11,7 @@ export function registerListCurrenciesRoute(app: FastifyInstance, services: Rout
   app.route({
     method: 'GET',
     url: '/currencies',
-    preHandler: [services.authenticate, requirePermission('CATALOG_READ')],
+    onRequest: [services.authenticate, requirePermission('CATALOG_READ')],
     schema: { ...base, response: { 200: z.array(currencySchema), ...ERROR_RESPONSES } },
     handler: () => services.currencies.list(),
   });
@@ -21,7 +21,7 @@ export function registerCreateCurrencyRoute(app: FastifyInstance, services: Rout
   app.route<{ Body: CreateCurrency }>({
     method: 'POST',
     url: '/currencies',
-    preHandler: [services.authenticate, requirePermission('SETTINGS_WRITE')],
+    onRequest: [services.authenticate, requirePermission('SETTINGS_WRITE')],
     schema: {
       ...base,
       body: createCurrencySchema,

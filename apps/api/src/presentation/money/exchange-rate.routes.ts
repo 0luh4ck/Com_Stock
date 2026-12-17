@@ -20,7 +20,7 @@ export function registerListExchangeRatesRoute(
   app.route<{ Querystring: ExchangeRateListQuery }>({
     method: 'GET',
     url: '/exchange-rates',
-    preHandler: [services.authenticate, requirePermission('CATALOG_READ')],
+    onRequest: [services.authenticate, requirePermission('CATALOG_READ')],
     schema: {
       ...base,
       querystring: exchangeRateListQuerySchema,
@@ -41,7 +41,7 @@ export function registerCreateExchangeRateRoute(
   app.route<{ Body: CreateExchangeRate }>({
     method: 'POST',
     url: '/exchange-rates',
-    preHandler: [services.authenticate, requirePermission('EXCHANGE_RATE_WRITE')],
+    onRequest: [services.authenticate, requirePermission('EXCHANGE_RATE_WRITE')],
     schema: {
       ...base,
       body: createExchangeRateSchema,

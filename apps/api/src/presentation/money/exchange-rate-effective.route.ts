@@ -14,7 +14,7 @@ export function registerEffectiveRateRoute(app: FastifyInstance, services: Route
   app.route<{ Querystring: EffectiveRateQuery }>({
     method: 'GET',
     url: '/exchange-rates/effective',
-    preHandler: [services.authenticate, requirePermission('CATALOG_READ')],
+    onRequest: [services.authenticate, requirePermission('CATALOG_READ')],
     schema: {
       ...base,
       querystring: effectiveRateQuerySchema,

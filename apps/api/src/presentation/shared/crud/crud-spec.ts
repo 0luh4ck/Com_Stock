@@ -1,5 +1,5 @@
 import type { Permission } from '@stock/shared';
-import type { preHandlerAsyncHookHandler } from 'fastify';
+import type { onRequestAsyncHookHandler } from 'fastify';
 import type { z } from 'zod';
 import type { Actor } from '../../../application/shared/actor.js';
 import type { Page } from '../../../domain/shared/entity-store.js';
@@ -12,7 +12,7 @@ export interface PageQuery {
 export interface CrudSpec<Entity, Create, Patch, Query extends PageQuery> {
   readonly path: string;
   readonly tag: string;
-  readonly authenticate: preHandlerAsyncHookHandler;
+  readonly authenticate: onRequestAsyncHookHandler;
   readonly readPermission: Permission;
   readonly writePermission: Permission;
   readonly schemas: {

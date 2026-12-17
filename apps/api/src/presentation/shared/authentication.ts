@@ -1,5 +1,5 @@
 import { hasPermission, type Permission } from '@stock/shared';
-import type { FastifyRequest, preHandlerAsyncHookHandler } from 'fastify';
+import type { FastifyRequest, onRequestAsyncHookHandler } from 'fastify';
 import { UnauthenticatedError } from '../../domain/auth/auth-errors.js';
 import type { AccessClaims, AccessTokenService } from '../../domain/auth/auth-ports.js';
 import { ForbiddenError } from '../../domain/shared/errors.js';
@@ -12,7 +12,7 @@ declare module 'fastify' {
 
 const BEARER_PREFIX = 'Bearer ';
 
-export function createAuthenticate(accessTokens: AccessTokenService): preHandlerAsyncHookHandler {
+export function createAuthenticate(accessTokens: AccessTokenService): onRequestAsyncHookHandler {
   return async (request) => {
     const header = request.headers.authorization;
     const token = header?.startsWith(BEARER_PREFIX) ? header.slice(BEARER_PREFIX.length) : null;
@@ -22,7 +22,7 @@ export function createAuthenticate(accessTokens: AccessTokenService): preHandler
   };
 }
 
-export function requirePermission(permission: Permission): preHandlerAsyncHookHandler {
+export function requirePermission(permission: Permission): onRequestAsyncHookHandler {
   return async (request) => {
     if (!request.auth) throw new UnauthenticatedError();
     if (!hasPermission(request.auth.role, permission))

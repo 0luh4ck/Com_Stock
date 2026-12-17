@@ -24,7 +24,7 @@ function registerLabel(
   app.route<{ Params: { id: string }; Querystring: LabelQuery }>({
     method: 'GET',
     url,
-    preHandler: [services.authenticate, requirePermission('EXPORT_DOCUMENTS')],
+    onRequest: [services.authenticate, requirePermission('EXPORT_DOCUMENTS')],
     schema: labelSchema,
     handler: async (request, reply) =>
       sendFile(reply, await services[name](request.params.id, request.query.type)),

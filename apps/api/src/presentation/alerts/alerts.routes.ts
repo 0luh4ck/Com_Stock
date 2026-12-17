@@ -22,7 +22,7 @@ export function registerAlertRoutes(app: FastifyInstance, services: RouteService
   app.route<{ Querystring: AlertListQuery }>({
     method: 'GET',
     url: '/alerts',
-    preHandler: [services.authenticate, requirePermission('CATALOG_READ')],
+    onRequest: [services.authenticate, requirePermission('CATALOG_READ')],
     schema,
     handler: async (request) => {
       const { page, pageSize } = request.query;

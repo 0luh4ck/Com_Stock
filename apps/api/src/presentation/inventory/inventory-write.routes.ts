@@ -15,7 +15,7 @@ export function registerCreateInventoryRoute(app: FastifyInstance, services: Rou
   app.route<{ Body: CreateInventory }>({
     method: 'POST',
     url: '/inventories',
-    preHandler: [services.authenticate, requirePermission('INVENTORY_CREATE')],
+    onRequest: [services.authenticate, requirePermission('INVENTORY_CREATE')],
     schema: {
       tags,
       security: BEARER_SECURITY,
@@ -33,7 +33,7 @@ export function registerStartInventoryRoute(app: FastifyInstance, services: Rout
   app.route<{ Params: { id: string } }>({
     method: 'POST',
     url: '/inventories/:id/start',
-    preHandler: [services.authenticate, requirePermission('INVENTORY_CREATE')],
+    onRequest: [services.authenticate, requirePermission('INVENTORY_CREATE')],
     schema: {
       tags,
       security: BEARER_SECURITY,

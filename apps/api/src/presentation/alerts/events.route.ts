@@ -11,7 +11,7 @@ export function registerEventsRoute(app: FastifyInstance, services: RouteService
   app.route({
     method: 'GET',
     url: '/events',
-    preHandler: [services.authenticate, requirePermission('CATALOG_READ')],
+    onRequest: [services.authenticate, requirePermission('CATALOG_READ')],
     schema: { tags: ['alerts'], hide: false },
     handler: (request, reply) => {
       const close = openStream(reply, services.eventHub, services.heartbeatMilliseconds);

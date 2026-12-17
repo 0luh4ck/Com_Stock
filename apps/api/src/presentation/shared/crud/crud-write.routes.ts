@@ -12,7 +12,7 @@ export function registerCrudCreate<Entity, Create, Patch, Query extends PageQuer
   app.route({
     method: 'POST',
     url: spec.path,
-    preHandler: writeGuards(spec),
+    onRequest: writeGuards(spec),
     schema: createSchema(spec),
     handler: async (request, reply) => {
       const data = spec.schemas.create.parse(request.body);
@@ -29,7 +29,7 @@ export function registerCrudUpdate<Entity, Create, Patch, Query extends PageQuer
   app.route({
     method: 'PATCH',
     url: `${spec.path}/:id`,
-    preHandler: writeGuards(spec),
+    onRequest: writeGuards(spec),
     schema: updateSchema(spec),
     handler: (request) => {
       const { id } = idParamSchema.parse(request.params);
