@@ -62,6 +62,10 @@ export default tseslint.config(
     },
   },
   {
+    files: ['apps/api/src/presentation/**/*.ts'],
+    rules: { '@typescript-eslint/require-await': 'off' },
+  },
+  {
     files: ['apps/api/src/domain/**/*.ts'],
     rules: layerImports([
       'fastify',

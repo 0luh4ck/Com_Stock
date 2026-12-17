@@ -23,6 +23,18 @@ Légende : `[ ]` à faire, `[x]` fait et prouvé (date, commit, résultat de `pn
 - Preuves (2026-12-17) : `pnpm db:up && pnpm db:migrate && pnpm db:seed` sans erreur ; persistance après `docker restart` (4 utilisateurs, 2 migrations) ; `prisma migrate diff` vide ; `pnpm verify` vert (typecheck, lint, check:limits 10 dossiers, 11 tests dont 9 d'intégration).
 - Reportés : `db:seed:volume` (phase 3), `db:backup` / `db:restore` (phase 13) — voir D-013.
 
-## Phases 2 à 13
+## Phase 2 — Socle API, authentification, RBAC, audit
+
+- [x] 2.1 `packages/shared` : matrice RBAC unique (18 permissions, 4 rôles), schémas Zod stricts (auth, utilisateurs, audit, pagination, erreurs)
+- [x] 2.2 Domaine et application : politique de blocage, classification du refresh, cas d'usage login / refresh / logout, gestion des utilisateurs, audit transactionnel (unité de travail)
+- [x] 2.3 Infrastructure : configuration Zod (secrets >= 32 caractères), Argon2id, JWT (`jose`), refresh haché, dépôts Prisma
+- [x] 2.4 Présentation : `buildApp` / `listen` séparés, Pino expurgé, helmet (CSP), cookies, limite de débit, contrôle d'Origin, gestionnaire d'erreurs unique, Swagger `/api/docs`
+- [x] 2.5 Routes : `/api/v1/auth/{login,refresh,logout,me}`, `/api/v1/users` (CRUD, soft delete), `/api/v1/audit-logs`
+- Preuves (2026-12-17) : `pnpm verify` vert (typecheck, lint, check:limits 37 dossiers, 139 tests : 38 unitaires hors base, le reste en intégration sur PostgreSQL réel). Couverts : 401 sans jeton (7 routes), matrice 403 par rôle (28 cas), blocage après 5 échecs puis déblocage, rotation, rejeu et famille révoquée, inactivité 30 min, jetons expirés / altérés / mauvais secret / `alg none`, réponses identiques utilisateur inconnu / mauvais mot de passe, limite 10 par minute (429), Origin étrangère (403), CSP, aucun secret dans les logs capturés, audit sans mot de passe, injection SQL dans un filtre, Swagger = routes enregistrées.
+- Preuves de non-régression : deux mutations volontaires (rôle MANAGER avec `USER_MANAGE`, seuil de blocage décalé) ont fait échouer 11 tests ; fichiers restaurés, tout vert.
+- Démarrage réel vérifié : `tsx src/server.ts` écoute sur 127.0.0.1:3000 uniquement ; connexion avec le compte seed réussie.
+- Limites documentées : D-015 à D-018 et D-021.
+
+## Phases 3 à 13
 
 Détaillées au démarrage de chaque phase (`README.md` §F).

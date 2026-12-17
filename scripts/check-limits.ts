@@ -85,19 +85,26 @@ function countFunctions(source: ts.SourceFile): number {
   return total;
 }
 
+function collectCommentRanges(text: string, source: ts.SourceFile): Map<number, number> {
+  const comments = new Map<number, number>();
+  const remember = (ranges: ts.CommentRange[] | undefined): void => {
+    for (const range of ranges ?? []) comments.set(range.pos, range.pos);
+  };
+  const visit = (node: ts.Node): void => {
+    remember(ts.getLeadingCommentRanges(text, node.getFullStart()));
+    remember(ts.getTrailingCommentRanges(text, node.getEnd()));
+    ts.forEachChild(node, visit);
+  };
+  visit(source);
+  remember(ts.getLeadingCommentRanges(text, source.endOfFileToken.getFullStart()));
+  return comments;
+}
+
 function findComments(text: string, source: ts.SourceFile): number[] {
-  const lines: number[] = [];
-  const scanner = ts.createScanner(source.languageVersion, false, source.languageVariant, text);
-  for (let kind = scanner.scan(); kind !== ts.SyntaxKind.EndOfFileToken; kind = scanner.scan()) {
-    if (
-      kind !== ts.SyntaxKind.SingleLineCommentTrivia &&
-      kind !== ts.SyntaxKind.MultiLineCommentTrivia
-    )
-      continue;
-    if (scanner.getTokenText().startsWith('///')) continue;
-    lines.push(source.getLineAndCharacterOfPosition(scanner.getTokenStart()).line + 1);
-  }
-  return lines;
+  return [...collectCommentRanges(text, source).keys()]
+    .filter((position) => !text.startsWith('///', position))
+    .filter((position) => !(position === 0 && text.startsWith('#!')))
+    .map((position) => source.getLineAndCharacterOfPosition(position).line + 1);
 }
 
 function checkFile(path: string): string[] {
