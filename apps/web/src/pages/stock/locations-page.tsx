@@ -1,5 +1,5 @@
-import { Pager } from '@/components/pager';
-import { SearchBox } from '@/components/search-box';
+import { Pager } from '@/components/data/pager';
+import { SearchBox } from '@/components/data/search-box';
 import { useLocations } from '@/features/locations/api/locations-api';
 import { LocationsTable } from '@/features/locations/components/locations-table';
 import { useListSearch } from '@/hooks/use-list-search';
