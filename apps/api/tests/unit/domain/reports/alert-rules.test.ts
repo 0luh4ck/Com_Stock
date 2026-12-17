@@ -1,6 +1,6 @@
 import { expect, it } from 'vitest';
-import { decideAlert, effectiveThreshold } from '../../../src/domain/alerts/alert-rules.js';
-import { ExactDecimal } from '../../../src/domain/shared/decimal.js';
+import { decideAlert, effectiveThreshold } from '../../../../src/domain/alerts/alert-rules.js';
+import { ExactDecimal } from '../../../../src/domain/shared/decimal.js';
 
 const d = (value: string) => new ExactDecimal(value);
 

@@ -6,6 +6,7 @@ import type { createRefreshUseCase } from '../application/auth/refresh.use-case.
 import type { AlertServices } from '../composition/modules/alert-composition.js';
 import type { EventHub } from '../infrastructure/events/event-hub.js';
 import type { CatalogServices } from '../composition/modules/catalog-composition.js';
+import type { DocumentServices } from '../composition/modules/document-composition.js';
 import type { InventoryServices } from '../composition/modules/inventory-composition.js';
 import type { MoneyServices } from '../composition/modules/money-composition.js';
 import type { PeriodServices } from '../composition/modules/period-composition.js';
@@ -27,7 +28,8 @@ export interface RouteServices
     PeriodServices,
     InventoryServices,
     PurchasingServices,
-    AlertServices {
+    AlertServices,
+    DocumentServices {
   readonly authenticate: preHandlerAsyncHookHandler;
   readonly loginRateLimitPerMinute: number;
   readonly eventHub: EventHub;
