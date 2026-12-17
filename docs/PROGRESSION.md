@@ -35,6 +35,17 @@ Légende : `[ ]` à faire, `[x]` fait et prouvé (date, commit, résultat de `pn
 - Démarrage réel vérifié : `tsx src/server.ts` écoute sur 127.0.0.1:3000 uniquement ; connexion avec le compte seed réussie.
 - Limites documentées : D-015 à D-018 et D-021.
 
-## Phases 3 à 13
+## Phase 3 — Catalogue et localisation (livrée : fusion dans `main`, tag `v0.3.0`, 2026-12-17, `pnpm verify` vert sur `develop`)
+
+- [x] 3.1 `packages/shared` : schémas catalogue, emplacements, devises, taux, paramètres (sous-dossiers)
+- [x] 3.2 Domaine et application : CRUD générique, conversions d'unités, règles de nomenclature (cycle, profondeur 5), hiérarchie des emplacements, règles de paramètres et de taux
+- [x] 3.3 Infrastructure Prisma par entité, conflit `P2002` converti en `409`
+- [x] 3.4 Routes : `/units`, `/products` (+ `/units`, `/components`), `/parties`, `/warehouses`, `/locations`, `/currencies`, `/exchange-rates` (+ `/effective`), `/settings`
+- [x] 3.5 `pnpm db:seed:volume` (50 000 produits, 200 000 mouvements)
+- Preuves (2026-12-17) : `pnpm verify` vert (typecheck, lint, check:limits 65 dossiers, 31 fichiers / 205 tests). Couverts : CRUD de 3 entités simples (création, lecture, liste, modification, archivage, 404 ensuite), SKU dupliqué insensible à la casse `409`, unité de base inconnue `422`, nomenclature (cycle, auto-référence, profondeur, quantité nulle), facteur de conditionnement `<= 0` `400`, hiérarchie d'emplacements `422`, archivage avec dépendances `409`, taux historisés, paramètres (méthode, TVA, devise de référence), RBAC de 20 routes pour les 4 rôles, `401` sans jeton, Swagger = routes enregistrées, injection SQL dans la recherche.
+- Volumétrie mesurée sur la base de développement (50 000 produits, 200 000 mouvements), serveur réel, 100 requêtes par URL, p95 : `/products?page=1&pageSize=50` 61 ms ; recherche `q=` 15 à 17 ms ; `/products?page=500&pageSize=100&sortBy=name` **292,6 ms** (limite de 300 ms presque atteinte, pas d'index B-tree sur la désignation) ; `/locations`, `/warehouses`, `/parties` moins de 10 ms. La recherche `Ctrl+K` s'appuie sur la recherche `q=`.
+- Limites : D-022 à D-028 ; le test de pagination sur 50 000 produits est une mesure manuelle, pas un test automatisé.
+
+## Phases 4 à 13
 
 Détaillées au démarrage de chaque phase (`README.md` §F).

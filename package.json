@@ -21,6 +21,7 @@
     "db:down": "docker compose down",
     "db:migrate": "pnpm --filter @stock/api db:migrate",
     "db:seed": "pnpm --filter @stock/api db:seed",
+    "db:seed:volume": "pnpm --filter @stock/api db:seed:volume",
     "db:reset": "pnpm --filter @stock/api db:reset"
   },
   "devDependencies": {

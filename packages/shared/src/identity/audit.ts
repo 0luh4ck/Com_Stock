@@ -1,5 +1,5 @@
 import { z } from 'zod';
-import { paginationShape } from './pagination.js';
+import { paginationShape } from '../common/pagination.js';
 
 export const auditLogSchema = z.object({
   id: z.uuid(),

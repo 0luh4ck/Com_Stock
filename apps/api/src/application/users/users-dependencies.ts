@@ -8,7 +8,4 @@ export interface UsersDependencies {
   readonly clock: Clock;
 }
 
-export interface Actor {
-  readonly userId: string;
-  readonly ipAddress: string | null;
-}
+export type { Actor } from '../shared/actor.js';

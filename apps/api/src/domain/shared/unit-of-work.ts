@@ -1,11 +1,22 @@
 import type { AuditRepository } from '../audit/audit-ports.js';
 import type { RefreshTokenRepository } from '../auth/auth-ports.js';
+import type { PartyStore, ProductStore, UnitStore } from '../catalog/catalog-ports.js';
+import type { LocationStore, WarehouseStore } from '../locations/location-ports.js';
+import type { CurrencyStore, ExchangeRateStore, SettingStore } from '../money/money-ports.js';
 import type { UserRepository } from '../users/user-ports.js';
 
 export interface TransactionContext {
   readonly users: UserRepository;
   readonly refreshTokens: RefreshTokenRepository;
   readonly audit: AuditRepository;
+  readonly units: UnitStore;
+  readonly products: ProductStore;
+  readonly parties: PartyStore;
+  readonly warehouses: WarehouseStore;
+  readonly locations: LocationStore;
+  readonly currencies: CurrencyStore;
+  readonly exchangeRates: ExchangeRateStore;
+  readonly settings: SettingStore;
 }
 
 export interface UnitOfWork {
