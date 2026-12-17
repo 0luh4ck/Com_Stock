@@ -17,7 +17,7 @@ export function registerClosePeriodRoute(app: FastifyInstance, services: RouteSe
   app.route<{ Body: ClosePeriod }>({
     method: 'POST',
     url: '/periods/close',
-    preHandler: [services.authenticate, requirePermission('PERIOD_CLOSE')],
+    onRequest: [services.authenticate, requirePermission('PERIOD_CLOSE')],
     schema: {
       tags,
       security: BEARER_SECURITY,
@@ -35,7 +35,7 @@ export function registerCloseYearRoute(app: FastifyInstance, services: RouteServ
   app.route<{ Body: CloseYear }>({
     method: 'POST',
     url: '/periods/close-year',
-    preHandler: [services.authenticate, requirePermission('PERIOD_CLOSE')],
+    onRequest: [services.authenticate, requirePermission('PERIOD_CLOSE')],
     schema: {
       tags,
       security: BEARER_SECURITY,

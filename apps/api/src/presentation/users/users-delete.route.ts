@@ -15,7 +15,7 @@ const deleteSchema = {
 
 export function registerDeleteUserRoute(app: FastifyInstance, services: RouteServices): void {
   app.withTypeProvider<ZodTypeProvider>().delete('/users/:id', {
-    preHandler: userManagerGuards(services),
+    onRequest: userManagerGuards(services),
     schema: deleteSchema,
     handler: async (request, reply) => {
       await services.deleteUser(request.params.id, authenticatedActor(request));

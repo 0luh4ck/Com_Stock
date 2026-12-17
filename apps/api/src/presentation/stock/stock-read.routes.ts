@@ -16,7 +16,7 @@ export function registerListMovementsRoute(app: FastifyInstance, services: Route
   app.route<{ Querystring: MovementListQuery }>({
     method: 'GET',
     url: '/movements',
-    preHandler: [services.authenticate, requirePermission('CATALOG_READ')],
+    onRequest: [services.authenticate, requirePermission('CATALOG_READ')],
     schema: {
       tags: ['movements'],
       security: BEARER_SECURITY,
@@ -35,7 +35,7 @@ export function registerListStockLevelsRoute(app: FastifyInstance, services: Rou
   app.route<{ Querystring: StockLevelListQuery }>({
     method: 'GET',
     url: '/stock-levels',
-    preHandler: [services.authenticate, requirePermission('CATALOG_READ')],
+    onRequest: [services.authenticate, requirePermission('CATALOG_READ')],
     schema: {
       tags: ['stock'],
       security: BEARER_SECURITY,

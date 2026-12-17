@@ -11,7 +11,7 @@ export function registerCrudList<Entity, Create, Patch, Query extends PageQuery>
   app.route({
     method: 'GET',
     url: spec.path,
-    preHandler: readGuards(spec),
+    onRequest: readGuards(spec),
     schema: listSchema(spec),
     handler: async (request) => {
       const query = spec.schemas.listQuery.parse(request.query);
@@ -29,7 +29,7 @@ export function registerCrudGet<Entity, Create, Patch, Query extends PageQuery>(
   app.route({
     method: 'GET',
     url: `${spec.path}/:id`,
-    preHandler: readGuards(spec),
+    onRequest: readGuards(spec),
     schema: getSchema(spec),
     handler: (request) => spec.useCases.get(idParamSchema.parse(request.params).id),
   });

@@ -12,7 +12,7 @@ export function registerCrudArchive<Entity, Create, Patch, Query extends PageQue
   app.route({
     method: 'DELETE',
     url: `${spec.path}/:id`,
-    preHandler: writeGuards(spec),
+    onRequest: writeGuards(spec),
     schema: archiveSchema(spec),
     handler: async (request, reply) => {
       const { id } = idParamSchema.parse(request.params);

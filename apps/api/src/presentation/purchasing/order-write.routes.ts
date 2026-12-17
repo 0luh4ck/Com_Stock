@@ -24,7 +24,7 @@ export function registerCreatePurchaseOrderRoute(
   app.route<{ Body: CreatePurchaseOrder }>({
     method: 'POST',
     url: '/purchase-orders',
-    preHandler: guards(services),
+    onRequest: guards(services),
     schema: {
       tags,
       security: BEARER_SECURITY,
@@ -45,7 +45,7 @@ export function registerUpdatePurchaseOrderRoute(
   app.route<{ Params: { id: string }; Body: UpdatePurchaseOrder }>({
     method: 'PATCH',
     url: '/purchase-orders/:id',
-    preHandler: guards(services),
+    onRequest: guards(services),
     schema: {
       tags,
       security: BEARER_SECURITY,

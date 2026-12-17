@@ -35,7 +35,7 @@ export function movementRoute<Body>(
     app.route({
       method: 'POST',
       url,
-      preHandler: [services.authenticate, requirePermission('STOCK_MOVE')],
+      onRequest: [services.authenticate, requirePermission('STOCK_MOVE')],
       schema: { tags: ['movements'], security: BEARER_SECURITY, body, response: RESPONSE },
       handler: movementHandler(services, body, execute),
     });

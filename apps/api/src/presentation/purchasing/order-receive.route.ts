@@ -16,7 +16,7 @@ export function registerReceivePurchaseOrderRoute(
   app.route<{ Params: { id: string }; Body: ReceivePurchaseOrder }>({
     method: 'POST',
     url: '/purchase-orders/:id/receive',
-    preHandler: [services.authenticate, requirePermission('PURCHASE_RECEIVE')],
+    onRequest: [services.authenticate, requirePermission('PURCHASE_RECEIVE')],
     schema: {
       tags: ['purchase-orders'],
       security: BEARER_SECURITY,

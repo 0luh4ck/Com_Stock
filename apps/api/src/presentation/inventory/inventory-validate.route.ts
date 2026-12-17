@@ -11,7 +11,7 @@ export function registerValidateInventoryRoute(
   app.route<{ Params: { id: string } }>({
     method: 'POST',
     url: '/inventories/:id/validate',
-    preHandler: [services.authenticate, requirePermission('INVENTORY_VALIDATE')],
+    onRequest: [services.authenticate, requirePermission('INVENTORY_VALIDATE')],
     schema: {
       tags: ['inventories'],
       security: BEARER_SECURITY,

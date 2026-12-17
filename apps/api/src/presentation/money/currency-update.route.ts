@@ -12,7 +12,7 @@ export function registerUpdateCurrencyRoute(app: FastifyInstance, services: Rout
   app.route<{ Params: { code: string }; Body: UpdateCurrency }>({
     method: 'PATCH',
     url: '/currencies/:code',
-    preHandler: [services.authenticate, requirePermission('SETTINGS_WRITE')],
+    onRequest: [services.authenticate, requirePermission('SETTINGS_WRITE')],
     schema: {
       ...base,
       params: codeParams,

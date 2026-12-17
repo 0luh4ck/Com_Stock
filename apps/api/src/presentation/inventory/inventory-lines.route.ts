@@ -25,7 +25,7 @@ export function registerListInventoryLinesRoute(
   app.route<{ Params: { id: string }; Querystring: InventoryLineListQuery }>({
     method: 'GET',
     url: '/inventories/:id/lines',
-    preHandler: [services.authenticate, requirePermission('CATALOG_READ')],
+    onRequest: [services.authenticate, requirePermission('CATALOG_READ')],
     schema,
     handler: async (request) => {
       const { page, pageSize } = request.query;

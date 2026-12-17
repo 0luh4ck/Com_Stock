@@ -9,7 +9,7 @@ export function registerInventoryReportRoute(app: FastifyInstance, services: Rou
   app.route<{ Params: { id: string }; Querystring: DocumentQuery }>({
     method: 'GET',
     url: '/documents/inventory-reports/:id',
-    preHandler: [services.authenticate, requirePermission('EXPORT_REPORTS')],
+    onRequest: [services.authenticate, requirePermission('EXPORT_REPORTS')],
     schema: {
       tags: ['documents'],
       security: BEARER_SECURITY,
@@ -29,7 +29,7 @@ export function registerValuationRoute(app: FastifyInstance, services: RouteServ
   app.route<{ Querystring: DocumentQuery }>({
     method: 'GET',
     url: '/documents/valuation',
-    preHandler: [services.authenticate, requirePermission('EXPORT_REPORTS')],
+    onRequest: [services.authenticate, requirePermission('EXPORT_REPORTS')],
     schema: {
       tags: ['documents'],
       security: BEARER_SECURITY,
