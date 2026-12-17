@@ -15,7 +15,7 @@ export function ThemeToggle() {
       onClick={toggleTheme}
       className="size-11 md:size-9"
     >
-      <Icon strokeWidth={1.75} />
+      <Icon strokeWidth={1.75} aria-hidden />
     </Button>
   );
 }
