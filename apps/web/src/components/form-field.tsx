@@ -15,6 +15,7 @@ export function FormField({ id, label, error, ...inputProps }: FormFieldProps) {
       <Label htmlFor={id}>{label}</Label>
       <Input
         id={id}
+        name={id}
         aria-invalid={!!error}
         aria-describedby={error ? errorId : undefined}
         {...inputProps}

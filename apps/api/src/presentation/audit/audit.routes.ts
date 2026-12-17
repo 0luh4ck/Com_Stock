@@ -14,7 +14,7 @@ const listSchema = {
 
 export function registerAuditRoutes(app: FastifyInstance, services: RouteServices): void {
   app.withTypeProvider<ZodTypeProvider>().get('/audit-logs', {
-    preHandler: [services.authenticate, requirePermission('AUDIT_READ')],
+    onRequest: [services.authenticate, requirePermission('AUDIT_READ')],
     schema: listSchema,
     handler: async (request) => {
       const { page, pageSize } = request.query;

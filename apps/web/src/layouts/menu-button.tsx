@@ -10,7 +10,7 @@ export function MenuButton({ onOpen }: { readonly onOpen: () => void }) {
       aria-label="Ouvrir le menu"
       onClick={onOpen}
     >
-      <Menu strokeWidth={1.75} />
+      <Menu strokeWidth={1.75} aria-hidden />
     </Button>
   );
 }

@@ -15,7 +15,7 @@ function PagerButton({ label, icon: Icon, target, disabled, onPage }: PagerButto
   };
   return (
     <Button variant="outline" size="icon" aria-label={label} disabled={disabled} onClick={go}>
-      <Icon strokeWidth={1.75} />
+      <Icon strokeWidth={1.75} aria-hidden />
     </Button>
   );
 }

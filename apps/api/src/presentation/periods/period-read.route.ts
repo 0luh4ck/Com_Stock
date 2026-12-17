@@ -13,7 +13,7 @@ export function registerListPeriodsRoute(app: FastifyInstance, services: RouteSe
   app.route<{ Querystring: PeriodListQuery }>({
     method: 'GET',
     url: '/periods',
-    preHandler: [services.authenticate, requirePermission('CATALOG_READ')],
+    onRequest: [services.authenticate, requirePermission('CATALOG_READ')],
     schema: {
       tags: ['periods'],
       security: BEARER_SECURITY,

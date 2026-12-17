@@ -1,4 +1,4 @@
-import type { preHandlerAsyncHookHandler } from 'fastify';
+import type { onRequestAsyncHookHandler } from 'fastify';
 import type { createListAuditLogsUseCase } from '../application/audit/list-audit-logs.use-case.js';
 import type { createLoginUseCase } from '../application/auth/login.use-case.js';
 import type { createLogoutUseCase } from '../application/auth/logout.use-case.js';
@@ -32,7 +32,7 @@ export interface RouteServices
     AlertServices,
     DocumentServices,
     ImportServices {
-  readonly authenticate: preHandlerAsyncHookHandler;
+  readonly authenticate: onRequestAsyncHookHandler;
   readonly loginRateLimitPerMinute: number;
   readonly eventHub: EventHub;
   readonly heartbeatMilliseconds: number;

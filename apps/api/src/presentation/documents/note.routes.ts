@@ -24,7 +24,7 @@ function registerNote(
   app.route<{ Params: { groupReference: string }; Querystring: DocumentQuery }>({
     method: 'GET',
     url,
-    preHandler: [services.authenticate, requirePermission('EXPORT_DOCUMENTS')],
+    onRequest: [services.authenticate, requirePermission('EXPORT_DOCUMENTS')],
     schema: noteSchema,
     handler: async (request, reply) =>
       sendFile(reply, await services[name](request.params.groupReference, request.query.format)),

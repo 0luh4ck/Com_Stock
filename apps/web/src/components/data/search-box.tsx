@@ -16,7 +16,10 @@ export function SearchBox({ label, value, onChange }: SearchBoxProps) {
       <Input
         type="search"
         aria-label={label}
-        placeholder={label}
+        placeholder={`${label}…`}
+        autoComplete="off"
+        spellCheck={false}
+        name="recherche"
         className="pl-9"
         value={value}
         onChange={(event) => {

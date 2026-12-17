@@ -60,6 +60,9 @@ function PickerSearch({ id, search, onSearch }: PickerSearchProps) {
       id={`${id}-search`}
       type="search"
       placeholder="Filtrer…"
+      autoComplete="off"
+      spellCheck={false}
+      name={`${id}-filtre`}
       value={search}
       onChange={(event) => {
         onSearch(event.target.value);

@@ -18,7 +18,7 @@ export function registerSetProductUnitsRoute(app: FastifyInstance, services: Rou
   app.route<{ Params: { id: string }; Body: SetProductUnits }>({
     method: 'PUT',
     url: '/products/:id/units',
-    preHandler: [services.authenticate, requirePermission('CATALOG_WRITE')],
+    onRequest: [services.authenticate, requirePermission('CATALOG_WRITE')],
     schema: { ...base, body: setProductUnitsSchema },
     handler: (request) =>
       services.setProductUnits(request.params.id, request.body, authenticatedActor(request)),
@@ -29,7 +29,7 @@ export function registerSetComponentsRoute(app: FastifyInstance, services: Route
   app.route<{ Params: { id: string }; Body: SetComponents }>({
     method: 'PUT',
     url: '/products/:id/components',
-    preHandler: [services.authenticate, requirePermission('CATALOG_WRITE')],
+    onRequest: [services.authenticate, requirePermission('CATALOG_WRITE')],
     schema: { ...base, body: setComponentsSchema },
     handler: (request) =>
       services.setComponents(request.params.id, request.body, authenticatedActor(request)),

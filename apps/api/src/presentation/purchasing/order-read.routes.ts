@@ -30,7 +30,7 @@ export function registerListPurchaseOrdersRoute(
   app.route<{ Querystring: PurchaseOrderListQuery }>({
     method: 'GET',
     url: '/purchase-orders',
-    preHandler: guards(services),
+    onRequest: guards(services),
     schema: listSchema,
     handler: async (request) => {
       const { page, pageSize } = request.query;
@@ -44,7 +44,7 @@ export function registerGetPurchaseOrderRoute(app: FastifyInstance, services: Ro
   app.route<{ Params: { id: string } }>({
     method: 'GET',
     url: '/purchase-orders/:id',
-    preHandler: guards(services),
+    onRequest: guards(services),
     schema: {
       tags,
       security: BEARER_SECURITY,

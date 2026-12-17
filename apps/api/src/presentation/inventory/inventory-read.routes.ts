@@ -20,7 +20,7 @@ export function registerListInventoriesRoute(app: FastifyInstance, services: Rou
   app.route<{ Querystring: InventoryListQuery }>({
     method: 'GET',
     url: '/inventories',
-    preHandler: guards(services),
+    onRequest: guards(services),
     schema: {
       tags,
       security: BEARER_SECURITY,
@@ -39,7 +39,7 @@ export function registerGetInventoryRoute(app: FastifyInstance, services: RouteS
   app.route<{ Params: { id: string } }>({
     method: 'GET',
     url: '/inventories/:id',
-    preHandler: guards(services),
+    onRequest: guards(services),
     schema: {
       tags,
       security: BEARER_SECURITY,

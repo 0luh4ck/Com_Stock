@@ -13,7 +13,7 @@ export function registerRecordCountsRoute(app: FastifyInstance, services: RouteS
   app.route<{ Params: { id: string }; Body: RecordCounts }>({
     method: 'PUT',
     url: '/inventories/:id/counts',
-    preHandler: [services.authenticate, requirePermission('INVENTORY_COUNT')],
+    onRequest: [services.authenticate, requirePermission('INVENTORY_COUNT')],
     schema: {
       tags: ['inventories'],
       security: BEARER_SECURITY,

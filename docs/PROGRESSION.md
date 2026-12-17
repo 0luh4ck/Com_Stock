@@ -124,6 +124,27 @@ Légende : `[ ]` à faire, `[x]` fait et prouvé (date, commit, résultat de `pn
 - Preuves (2026-12-17) : `pnpm verify` vert (typecheck, lint, check:limits, 83 fichiers / 399 tests). Import de **50 000 lignes** réussi en 1,5 s (inclut la connexion) avec 50 000 produits en base et l'entrée d'audit ; fichier piégé rejeté sans écriture : formule CSV `=cmd|...` (`422`, ligne et colonne), formule Excel, extension falsifiée dans les deux sens, extension `.exe`, NUL, UTF-8 invalide, plus de 20 Mo (`413`), plus de 100 000 lignes (`422`) ; colonne inconnue ou absente, SKU en double, unité inconnue, TVA hors bornes listés ensemble ; SKU existant sans tenir compte de la casse et code-barres en double `409` ; RBAC (magasinier et auditeur `403`, anonyme `401`). Serveur réel : import `curl` de 2 lignes `201`, fichier piégé `422`, sans jeton `401` (les 2 produits de test ont été supprimés de la base de développement).
 - Non prouvé : le parcours cliqué de l'écran dans un navigateur (D-039). Limites : D-042.
 
-## Phase 13
+## Phase 13 — Audit final et documentation (livrée sur `develop`, `pnpm verify` vert)
 
-Détaillée au démarrage de la phase (`README.md` §F).
+- [x] 13.1 Authentification et permission avant la validation du corps (`onRequest`), test de régression écrit d'abord (échec `400`, puis succès)
+- [x] 13.2 `pnpm db:backup` / `pnpm db:restore`, dépendances vulnérables corrigées (`pnpm.overrides`), `pnpm audit` propre
+- [x] 13.3 Revue de l'interface selon `web-design-guidelines` : lien d'évitement, `theme-color`, `touch-action`, `autocomplete` / `spellCheck` / `name` sur les champs, icônes décoratives masquées, pages chargées à la demande
+- [x] 13.4 `GUIDE_UTILISATION.md`, installation rejouée depuis un clone vierge
+- [x] 13.5 `postinstall` : génération du client Prisma après `pnpm install` (défaut trouvé par le rejeu du clone vierge : `db:seed` échouait faute de client généré)
+- Preuves (2026-12-17) : `pnpm verify` vert (typecheck, lint, check:limits 205 dossiers, 83 fichiers / 402 tests). `pnpm audit` : aucune vulnérabilité (4 avant). Sauvegarde de 15 Mo restaurée dans une base vierge : 4 utilisateurs, 50 005 produits, 200 004 mouvements, 7 lignes d'audit, identiques à la source ; trigger d'audit toujours actif (`UPDATE` refusé) ; une modification a été annulée par une seconde restauration.
+- Clone vierge (`git clone`, `pnpm install --frozen-lockfile`, `env:init`, `db:migrate`, `db:seed`, `pnpm start`) : page `200`, connexion `200` pour les 4 comptes de démonstration. Limite du rejeu : le conteneur `stock-postgres` a un nom fixe et celui de l'utilisateur tournait déjà ; le clone a donc utilisé une base `stock_clone` (supprimée ensuite) dans ce conteneur et le port 3100, sans passer par `pnpm db:up`, déjà prouvé en phase 1.
+- Performance C.8 (base de développement : 50 005 produits, 200 004 mouvements, serveur réel, 100 requêtes par URL, p95) : `/products?page=1&pageSize=50` 36 ms ; `q=VOL-0042` 85 ms ; `q=produit&pageSize=8` (Ctrl+K) 76 ms ; page 500 triée par désignation 154 ms (292 ms en phase 3), triée par SKU 39 ms ; `/locations?q=b` 7 ms ; `/movements` 19 ms ; `/stock-levels` 11 ms ; `/dashboard` 88 ms ; `/alerts` 6 ms ; `/audit-logs` 3 ms. Tout est sous 300 ms.
+- Non prouvé : parcours cliqué dans un navigateur (D-039), revue visuelle mobile, `GUIDE_UTILISATION.md` suivi par une personne non technique. Limites : D-043.
+
+### Checklist H.2
+
+- [x] Flux C.1 à C.6 opérationnels sur PostgreSQL : tests d'intégration des phases 4 à 8 (mouvements, transferts, retours, kits, inventaires, clôtures, achats, alertes, documents) sur PostgreSQL réel.
+- [x] Aucun stock négatif, y compris en concurrence : 20 sorties simultanées sur 10 (10 réussies, stock 0), `CHECK` en base, mutation sans `FOR UPDATE` détectée.
+- [x] Clôture et soft delete : tests de phases 3 et 5 (`409` hors période, archivage `404` ensuite).
+- [x] Audit alimenté et protégé par la base : trigger refusant `UPDATE`, `DELETE`, `TRUNCATE` (phase 1), toujours actif après restauration.
+- [x] Authentification, rotation, blocage, RBAC, Swagger : tests de phase 2 et tests « Swagger = routes » de chaque module.
+- [x] Charte clair et sombre, contrastes AA : 16 couples texte et 3 couples composants par thème validés par test (phase 9). Capture visuelle limitée à la page de connexion (D-039).
+- [x] Objectif de performance C.8 mesuré : tableau ci-dessus.
+- [x] `pnpm verify` vert : 83 fichiers / 402 tests.
+- [x] Installation complète depuis un clone vierge : voir ci-dessus, avec la limite indiquée.
+- [~] `GUIDE_UTILISATION.md` fidèle à l'application réelle : adresses de connexion, scripts et écrans vérifiés contre le code ; les écrans en lecture seule et les opérations réservées à l'API y sont signalés. Les parcours cliqués n'ont pas été exécutés dans un navigateur.

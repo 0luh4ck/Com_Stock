@@ -16,7 +16,7 @@ export function registerListSettingsRoute(app: FastifyInstance, services: RouteS
   app.route({
     method: 'GET',
     url: '/settings',
-    preHandler: [services.authenticate, requirePermission('CATALOG_READ')],
+    onRequest: [services.authenticate, requirePermission('CATALOG_READ')],
     schema: { ...base, response: { 200: z.array(settingSchema), ...ERROR_RESPONSES } },
     handler: () => services.settings.list(),
   });
@@ -26,7 +26,7 @@ export function registerUpdateSettingRoute(app: FastifyInstance, services: Route
   app.route<{ Params: { key: SettingKey }; Body: { value: string } }>({
     method: 'PUT',
     url: '/settings/:key',
-    preHandler: [services.authenticate, requirePermission('SETTINGS_WRITE')],
+    onRequest: [services.authenticate, requirePermission('SETTINGS_WRITE')],
     schema: {
       ...base,
       params: settingKeyParamSchema,
