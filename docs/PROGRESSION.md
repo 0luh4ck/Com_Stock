@@ -71,13 +71,21 @@ Légende : `[ ]` à faire, `[x]` fait et prouvé (date, commit, résultat de `pn
 - Preuves (2026-12-17) : `pnpm verify` vert (typecheck, lint, check:limits 100 dossiers, 54 fichiers / 299 tests). Couverts : parcours DRAFT, ORDERED, PARTIAL, RECEIVED avec mouvements liés aux lignes ; dépassement cumulé `422` sans écriture ; annulation (brouillon, commandé, refusée après réception) ; transitions invalides `409` ; fournisseur de mauvais type ou inconnu `422` ; produit en double `400` ; RBAC par rôle (le magasinier réceptionne sans créer) ; `401` sans jeton ; 10 réceptions simultanées sur un bon de 5 : exactement 5 réussies ; Swagger = routes enregistrées.
 - Limites : D-036.
 
-## Phase 7 — Alertes et SSE
+## Phase 7 — Alertes et SSE (livrée sur `develop`, `pnpm verify` vert, PR #1 `develop` vers `main` ouverte le 2026-12-17, en attente de fusion par l'utilisateur)
 
 - [x] 7.1 Règles pures d'alerte, port et store Prisma, évaluation dans le moteur de mouvements, `GET /alerts`
 - [x] 7.2 `EventHub` en mémoire, diffusion après validation de la transaction, `GET /events` (SSE authentifié, heartbeat, fermeture propre)
 - Preuves (2026-12-17) : `pnpm verify` vert (typecheck, lint, check:limits 107 dossiers, 58 fichiers / 315 tests). Couverts : ouverture sous le seuil, une seule alerte ouverte par couple, résolution puis réouverture, seuil nul ignoré, seuil d'emplacement prioritaire, sortie refusée sans alerte ; événement SSE `ALERT_OPENED` reçu sur un vrai serveur après une sortie passant sous le seuil, puis `ALERT_RESOLVED` ; heartbeat ; `401` sans jeton ou jeton invalide ; fermeture de l'application avec un flux ouvert ; Swagger = routes enregistrées.
 - Limites : D-037.
 
-## Phases 8 à 13
+## Phase 8 — Documents et codes-barres (livrée sur `develop`, `pnpm verify` vert ; dans la PR #1 vers `main`)
+
+- [x] 8.1 Modèle de tableau, bons de réception et de livraison, rapport d'inventaire, état de valorisation (fonctions pures), neutralisation des formules
+- [x] 8.2 Rendus PDF (`pdfkit`), Excel (`exceljs`) et étiquettes PNG Code 128 / QR (`bwip-js`)
+- [x] 8.3 Routes `/documents/*` et `/labels/*` avec RBAC `EXPORT_DOCUMENTS` / `EXPORT_REPORTS`
+- Preuves (2026-12-17) : `pnpm verify` vert (typecheck, lint, check:limits, 63 fichiers / 331 tests). Fichiers générés puis relus dans les tests : PDF relu avec `pdfjs-dist` (titre, SKU), Excel relu avec `exceljs` (titre, en-têtes, ligne de données, nombre de lignes, valeur totale, écart d'inventaire `-3`), PNG vérifiés par leur signature, Code 128 différent de QR ; formule `=cmd|calc` neutralisée ; `404` référence inconnue ou mauvais type, `400` format ou type inconnu ; RBAC (magasinier refusé sur les rapports, autorisé sur les bons) ; `401` sans jeton ; Swagger = routes enregistrées.
+- Limites : D-038.
+
+## Phases 9 à 13
 
 Détaillées au démarrage de chaque phase (`README.md` §F).
