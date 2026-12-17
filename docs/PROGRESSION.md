@@ -64,7 +64,7 @@ Légende : `[ ]` à faire, `[x]` fait et prouvé (date, commit, résultat de `pn
 - Preuves (2026-12-17) : `pnpm verify` vert (typecheck, lint, check:limits 93 dossiers, 50 fichiers / 283 tests). Couverts : parcours complet (manquant, surplus, produit absent du théorique) avec historisation théorique / compté / écart et audit ; théorique figé ; écart rendant le stock négatif `409` ; session déjà validée `409` ; transitions invalides `409` ; période clôturée `409` sans écriture ; deux validations simultanées (une seule réussit) ; périmètre (sous-arbre, hors périmètre `422`, doublon `400`) ; RBAC par rôle (STOREKEEPER compte mais ne crée ni ne valide) ; clôture hors ordre, répétée ou du mois courant refusée, clôture annuelle (12 mois), mouvement refusé ensuite.
 - Limites : D-034, D-035 (pas de test de concurrence clôture / mouvement ; durée de validation des très gros inventaires non mesurée).
 
-## Phase 6 — Achats
+## Phase 6 — Achats (livrée : fusion dans `main`, tag `v0.6.0`, 2026-12-17, `pnpm verify` vert sur `develop`)
 
 - [x] 6.1 Schémas partagés, règles de transition et de quantité, ports, stores Prisma, cas d'usage (création, modification de brouillon, commande, annulation, réception partielle ou totale par lot de mouvements `IN`)
 - [x] 6.2 Routes `/purchase-orders` (liste, fiche, création, modification, `/order`, `/cancel`, `/receive`)
