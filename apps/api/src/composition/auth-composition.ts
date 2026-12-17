@@ -1,6 +1,7 @@
 import type { AuthDependencies } from '../application/auth/auth-dependencies.js';
 import type { Clock } from '../domain/shared/clock.js';
 import type { AppConfig } from '../infrastructure/config/app-config.js';
+import type { EventHub } from '../infrastructure/events/event-hub.js';
 import { createPrismaUnitOfWork } from '../infrastructure/database/prisma-unit-of-work.js';
 import type { PrismaClient } from '../infrastructure/generated/prisma/client.js';
 import { createArgon2PasswordHasher } from '../infrastructure/security/argon2-password-hasher.js';
@@ -25,11 +26,12 @@ export async function createAuthDependencies(
   config: AppConfig,
   prisma: PrismaClient,
   clock: Clock,
+  hub: EventHub,
 ): Promise<AuthDependencies> {
   const passwordHasher = createArgon2PasswordHasher();
   return {
     ...createTokenServices(config, clock),
-    unitOfWork: createPrismaUnitOfWork(prisma),
+    unitOfWork: createPrismaUnitOfWork(prisma, hub),
     passwordHasher,
     clock,
     lockout: config.lockout,

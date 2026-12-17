@@ -7,6 +7,7 @@ import type { AppConfig } from '../infrastructure/config/app-config.js';
 import type { PrismaClient } from '../infrastructure/generated/prisma/client.js';
 import type { RouteServices } from '../presentation/route-services.js';
 import { createAuthenticate } from '../presentation/shared/authentication.js';
+import { createEventHub } from '../infrastructure/events/event-hub.js';
 import { createAuthDependencies } from './auth-composition.js';
 import { createDomainServices } from './domain-services.js';
 import { createUserServices } from './user-composition.js';
@@ -16,13 +17,15 @@ export async function createRouteServices(
   prisma: PrismaClient,
   clock: Clock,
 ): Promise<RouteServices> {
-  const auth = await createAuthDependencies(config, prisma, clock);
-  const entityDeps = { unitOfWork: auth.unitOfWork, clock };
+  const eventHub = createEventHub();
+  const auth = await createAuthDependencies(config, prisma, clock, eventHub);
   return {
     ...createUserServices(auth),
-    ...createDomainServices(entityDeps),
+    ...createDomainServices({ unitOfWork: auth.unitOfWork, clock }),
     authenticate: createAuthenticate(auth.accessTokens),
     loginRateLimitPerMinute: config.loginRateLimitPerMinute,
+    eventHub,
+    heartbeatMilliseconds: config.sseHeartbeatMilliseconds,
     login: createLoginUseCase(auth),
     refresh: createRefreshUseCase(auth),
     logout: createLogoutUseCase(auth),

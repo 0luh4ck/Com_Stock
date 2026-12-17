@@ -1,14 +1,14 @@
 import { randomUUID } from 'node:crypto';
-import { createCreateInventory } from '../application/inventory/create-inventory.use-case.js';
-import { createRecordCounts } from '../application/inventory/record-counts.use-case.js';
+import { createCreateInventory } from '../../application/inventory/create-inventory.use-case.js';
+import { createRecordCounts } from '../../application/inventory/record-counts.use-case.js';
 import {
   createGetInventory,
   createListInventories,
   createListInventoryLines,
-} from '../application/inventory/read-inventory.use-cases.js';
-import { createStartInventory } from '../application/inventory/start-inventory.use-case.js';
-import { createValidateInventory } from '../application/inventory/validate-inventory.use-case.js';
-import type { EntityDeps } from '../application/shared/entity-deps.js';
+} from '../../application/inventory/read-inventory.use-cases.js';
+import { createStartInventory } from '../../application/inventory/start-inventory.use-case.js';
+import { createValidateInventory } from '../../application/inventory/validate-inventory.use-case.js';
+import type { EntityDeps } from '../../application/shared/entity-deps.js';
 
 export interface InventoryServices {
   readonly createInventory: ReturnType<typeof createCreateInventory>;

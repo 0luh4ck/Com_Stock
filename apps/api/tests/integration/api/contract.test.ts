@@ -55,6 +55,8 @@ const DOCUMENTED_PATHS = [
   '/api/v1/purchase-orders/{id}/order',
   '/api/v1/purchase-orders/{id}/cancel',
   '/api/v1/purchase-orders/{id}/receive',
+  '/api/v1/alerts',
+  '/api/v1/events',
 ];
 
 it('documente dans Swagger exactement les routes enregistrées', async () => {

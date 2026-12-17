@@ -2,15 +2,15 @@ import { randomUUID } from 'node:crypto';
 import {
   createCancelPurchaseOrder,
   createOrderPurchaseOrder,
-} from '../application/purchasing/change-status.use-cases.js';
-import { createCreatePurchaseOrder } from '../application/purchasing/create-order.use-case.js';
+} from '../../application/purchasing/change-status.use-cases.js';
+import { createCreatePurchaseOrder } from '../../application/purchasing/create-order.use-case.js';
 import {
   createGetPurchaseOrder,
   createListPurchaseOrders,
-} from '../application/purchasing/read-order.use-cases.js';
-import { createReceivePurchaseOrder } from '../application/purchasing/receive-order.use-case.js';
-import { createUpdatePurchaseOrder } from '../application/purchasing/update-order.use-case.js';
-import type { EntityDeps } from '../application/shared/entity-deps.js';
+} from '../../application/purchasing/read-order.use-cases.js';
+import { createReceivePurchaseOrder } from '../../application/purchasing/receive-order.use-case.js';
+import { createUpdatePurchaseOrder } from '../../application/purchasing/update-order.use-case.js';
+import type { EntityDeps } from '../../application/shared/entity-deps.js';
 
 export interface PurchasingServices {
   readonly createPurchaseOrder: ReturnType<typeof createCreatePurchaseOrder>;
