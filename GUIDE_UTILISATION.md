@@ -58,14 +58,16 @@ Changez les mots de passe de démonstration avant tout usage réel. Le menu n’
 | Tableau de bord | Valeur du stock (rôles autorisés), alertes ouvertes, produits en rupture. |
 | Produits | Liste paginée ; recherche par SKU, désignation ou code-barres. |
 | Emplacements | Liste paginée ; recherche par code ou nom. |
-| Mouvements | Formulaires d’entrée et de sortie. |
-| Inventaires, Achats, Tiers | Listes en lecture seule. |
+| Mouvements | Entrée et sortie, puis transfert, retour fournisseur, retour client et sortie de kit. |
+| Inventaires | Liste, et formulaires sous la liste : créer, démarrer le comptage, saisir un comptage, valider. |
+| Achats | Liste, et formulaires : créer un bon de commande, passer la commande, annuler, réceptionner une ligne. |
+| Tiers | Liste, et formulaire de création. |
 | Valorisation | Export de l’état de valorisation en PDF ou Excel. |
 | Alertes | Alertes de seuil ouvertes. La cloche en haut affiche leur nombre en temps réel. |
 | Périodes | Périodes clôturées ; l’administrateur peut clôturer un mois. |
 | Journal d’audit | Historique des opérations (administrateur et auditeur). |
-| Utilisateurs | Liste des comptes (administrateur). |
-| Paramètres | Réglages (méthode de valorisation, TVA, devise de référence) et devises. |
+| Utilisateurs | Liste des comptes, création d’un compte et changement de rôle (administrateur). |
+| Paramètres | Réglages et devises en lecture, saisie d’un taux de change. |
 | Import | Import du catalogue produits (administrateur et gestionnaire). |
 
 ## 6. Navigation, recherche, mode sombre, scan
@@ -86,11 +88,11 @@ Changez les mots de passe de démonstration avant tout usage réel. Le menu n’
 
 **Importer le catalogue** : Import, choisissez un fichier `.csv` (UTF-8) ou `.xlsx` de 20 Mo au plus et 100 000 lignes au plus. Colonnes : `sku`, `name`, `unit` (code d’une unité existante, par exemple `PCE`) obligatoires ; `barcode`, `minStock`, `vatRate` (fraction : `0.18` pour 18 %) facultatives. Le fichier est accepté en entier ou refusé en entier ; chaque erreur indique la ligne et la colonne. Une cellule de texte commençant par `=`, `+`, `-`, `@` est refusée (protection contre les formules piégées).
 
-Les transferts, retours, sorties de kit, inventaires (création, comptage, validation), bons de commande (création, réception), tiers, utilisateurs, taux de change et paramètres se font pour l’instant par l’API documentée sur **http://localhost:3000/api/docs** ; l’interface ne les propose pas encore.
+La modification des réglages, des devises, des produits et des emplacements, l’archivage, la désactivation d’un compte et la clôture annuelle ne sont pas encore dans l’interface : ils passent par l’API documentée sur **http://localhost:3000/api/docs**.
 
 ## 8. Utilisateurs, rôles et paramètres
 
-La liste des comptes est dans Utilisateurs. La création, la modification et la désactivation d’un compte passent par l’API (`/api/docs`, groupe « users »). Un compte est bloqué 15 minutes après 5 échecs de connexion consécutifs.
+La liste des comptes, la création d’un compte et le changement de rôle sont dans Utilisateurs. La désactivation d’un compte passe par l’API (`/api/docs`, groupe « users »). Un compte est bloqué 15 minutes après 5 échecs de connexion consécutifs.
 
 ## 9. Problèmes courants
 

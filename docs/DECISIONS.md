@@ -244,3 +244,10 @@ Format : contexte, décision, conséquences.
 - Sauvegarde : `pnpm db:backup` (`pg_dump -Fc` exécuté dans le conteneur, fichier en mode 600 dans `backups/`, ignoré par Git) et `pnpm db:restore <fichier> [base] [--yes]` (`pg_restore --clean --if-exists`, confirmation `oui`). Limites : la restauration remplace la base cible ; elle suppose le conteneur `stock-postgres`.
 - Installation : `postinstall` génère le client Prisma (sans lui, `db:seed` et `pnpm start` échouaient sur un clone vierge ; Prisma 7 ne génère plus le client pendant `migrate dev`).
 - Interface : pages chargées à la demande (`lazyPage`), lien d'évitement, icônes décoratives masquées, `theme-color`, `touch-action: manipulation`, champs de recherche sans autocomplétion. Limites : le bundle principal reste d'environ 665 Ko (schémas Zod partagés, React Query, Radix) ; l'état des filtres et de la pagination n'est pas dans l'URL ; pas d'avertissement avant de quitter un formulaire modifié ; titre de l'onglet identique sur toutes les pages.
+
+## D-044 — Tests de parcours et formulaires d'action
+
+- Playwright (Chromium) est une dépendance de développement ; `pnpm test:e2e` réinitialise `stock_test` (`scripts/e2e-prepare.ts`, trigger d'audit désactivé le temps du nettoyage), construit le frontend et lance l'API réelle sur le port 3200. Les tests ne sont pas dans `pnpm verify` (navigateur et Docker requis).
+- Les formulaires d'action sont décrits par `ActionSpec` (chemin, champs, correspondance du corps, permission) et rendus par un seul composant ; les listes déroulantes interrogent l'API (`searchable: false` quand la liste n'accepte pas `q`). Le formulaire n'impose aucune règle : l'API valide et son message est affiché.
+- Limites : pas de validation côté client avant envoi ; une ligne par bon de commande, par comptage et par réception ; les listes déroulantes affichent 20 résultats ; l'écran Alertes affiche encore l'identifiant du produit.
+

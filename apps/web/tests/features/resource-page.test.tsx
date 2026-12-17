@@ -4,6 +4,7 @@ import { afterEach, expect, it, vi } from 'vitest';
 import { ResourcePage } from '@/components/data/resource-page';
 import { USERS_CONFIG } from '@/features/users/components/users-config';
 import { jsonResponse, session } from '../lib/fake-api';
+import { WithRole } from '../lib/session-fixtures';
 
 afterEach(() => {
   vi.unstubAllGlobals();
@@ -17,7 +18,9 @@ function renderUsers() {
   vi.stubGlobal('fetch', fetchStub);
   render(
     <QueryClientProvider client={new QueryClient()}>
-      <ResourcePage config={USERS_CONFIG} />
+      <WithRole role="MANAGER">
+        <ResourcePage config={USERS_CONFIG} />
+      </WithRole>
     </QueryClientProvider>,
   );
   return fetchStub;

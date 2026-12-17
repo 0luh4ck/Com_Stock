@@ -1,4 +1,4 @@
-import { expect, type Page } from '@playwright/test';
+import { expect, type Locator, type Page } from '@playwright/test';
 
 export const ADMIN_EMAIL = process.env['SEED_ADMIN_EMAIL'] ?? '';
 export const PASSWORD = process.env['SEED_DEFAULT_PASSWORD'] ?? '';
@@ -17,9 +17,9 @@ export async function goTo(page: Page, label: string): Promise<void> {
   await menu.getByRole('link', { name: label, exact: true }).click();
 }
 
-export async function pickOption(page: Page, label: string, search: string): Promise<void> {
-  await page.getByLabel(label, { exact: true }).fill(search);
-  const select = page.getByLabel(`${label}, résultats`);
+export async function pickOption(scope: Locator, label: string, search: string): Promise<void> {
+  await scope.getByLabel(label, { exact: true }).fill(search);
+  const select = scope.getByLabel(`${label}, résultats`);
   const option = select.locator('option', { hasText: search }).first();
   await expect(option).toBeAttached();
   await select.selectOption({ label: (await option.textContent()) ?? '' });
@@ -32,9 +32,10 @@ export async function submitMovement(
 ): Promise<void> {
   await goTo(page, 'Mouvements');
   await page.getByRole('button', { name: kind, exact: true }).click();
-  await pickOption(page, 'Produit', fields.sku);
-  await pickOption(page, 'Emplacement', BIN_LABEL);
-  await page.getByLabel('Quantité').fill(fields.quantity);
-  if (fields.unitCost) await page.getByLabel('Coût unitaire').fill(fields.unitCost);
-  await page.getByRole('button', { name: 'Enregistrer' }).click();
+  const form = page.locator('form:not([aria-label])');
+  await pickOption(form, 'Produit', fields.sku);
+  await pickOption(form, 'Emplacement', BIN_LABEL);
+  await form.getByLabel('Quantité').fill(fields.quantity);
+  if (fields.unitCost) await form.getByLabel('Coût unitaire').fill(fields.unitCost);
+  await form.getByRole('button', { name: 'Enregistrer' }).click();
 }
