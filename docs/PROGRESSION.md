@@ -148,3 +148,12 @@ Légende : `[ ]` à faire, `[x]` fait et prouvé (date, commit, résultat de `pn
 - [x] `pnpm verify` vert : 83 fichiers / 402 tests.
 - [x] Installation complète depuis un clone vierge : voir ci-dessus, avec la limite indiquée.
 - [~] `GUIDE_UTILISATION.md` fidèle à l'application réelle : adresses de connexion, scripts et écrans vérifiés contre le code ; les écrans en lecture seule et les opérations réservées à l'API y sont signalés. Les parcours cliqués n'ont pas été exécutés dans un navigateur.
+
+### Correctifs et formulaires d'action (après la phase 13)
+
+- [x] Défaut corrigé : `lazy` de React Router est ignoré par `useRoutes` ; toutes les pages à la demande s'affichaient vides. Remplacé par `React.lazy` et `Suspense` (trouvé par le premier test de clic).
+- [x] Défaut corrigé : le formulaire de sortie ne s'envoyait jamais (le champ `unitCost` non enregistré était `undefined`, la validation échouait sans message). Valeurs par défaut ajoutées.
+- [x] Tests de parcours Playwright (`pnpm test:e2e`, Chromium, base `stock_test`, serveur réel sur 3200) : réception puis sortie sous le seuil puis alerte ; sortie refusée ; inventaire complet ; achat créé, commandé, réceptionné ; tiers ; utilisateur ; retour fournisseur. 7 tests verts.
+- [x] Formulaires câblés par `features/actions` (spécifications déclaratives) : transfert, retour fournisseur, retour client, sortie de kit, création / démarrage / comptage / validation d'inventaire, création / commande / annulation / réception de bon de commande, création de tiers, création d'utilisateur et changement de rôle, saisie d'un taux de change.
+- Preuves : `pnpm verify` vert (83 fichiers / 402 tests) et `pnpm test:e2e` : 7 passés. Non couverts par un test de clic : transfert (une seule alvéole dans les données de démonstration), retour client, sortie de kit, annulation de bon, changement de rôle, taux de change.
+- Reste en API seulement : modification des réglages et devises, produits et emplacements (création, modification, archivage), désactivation d'un compte, clôture annuelle.

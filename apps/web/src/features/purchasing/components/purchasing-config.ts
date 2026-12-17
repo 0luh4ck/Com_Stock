@@ -1,5 +1,6 @@
 import { purchaseOrderSchema } from '@stock/shared';
 import type { ResourceConfig } from '@/components/data/resource-page';
+import { PURCHASING_ACTIONS } from '@/features/actions/specs/purchasing-actions';
 
 const STATUS_LABELS = {
   DRAFT: 'Brouillon',
@@ -14,6 +15,7 @@ export const PURCHASING_CONFIG: ResourceConfig<typeof purchaseOrderSchema> = {
   path: '/purchase-orders',
   itemSchema: purchaseOrderSchema,
   rowKey: (order) => order.id,
+  actions: PURCHASING_ACTIONS,
   emptyText: 'Aucun bon de commande.',
   columns: [
     { header: 'Numéro', field: 'number', kind: 'code' },

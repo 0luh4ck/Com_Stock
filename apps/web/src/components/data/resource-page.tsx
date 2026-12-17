@@ -1,4 +1,6 @@
 import type { z } from 'zod';
+import type { ActionSpec } from '@/features/actions/api/action-types';
+import { ActionPanel } from '@/features/actions/components/action-panel';
 import { DataTable, type Column } from '@/components/data/data-table';
 import { Pager } from '@/components/data/pager';
 import { SearchBox } from '@/components/data/search-box';
@@ -12,6 +14,7 @@ export interface ResourceConfig<Item extends z.ZodType> {
   readonly rowKey: (row: z.infer<Item>) => string;
   readonly emptyText: string;
   readonly searchLabel?: string;
+  readonly actions?: readonly ActionSpec[];
 }
 
 type ListState = ReturnType<typeof useResourceList>;
@@ -39,6 +42,7 @@ export function ResourcePage<Item extends z.ZodType>({ config }: { config: Resou
         <DataTable {...config} rows={list.data?.items ?? []} />
         <Pager page={list.page} pageSize={list.pageSize} total={total} onPage={list.setPage} />
       </div>
+      <ActionPanel actions={config.actions ?? []} />
     </>
   );
 }
