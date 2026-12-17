@@ -36,6 +36,7 @@ export const locationListQuerySchema = z.strictObject({
   warehouseId: z.uuid().optional(),
   parentId: z.uuid().optional(),
   type: locationTypeSchema.optional(),
+  q: z.string().trim().min(1).max(100).optional(),
 });
 
 export type LocationType = z.infer<typeof locationTypeSchema>;

@@ -57,6 +57,7 @@ const DOCUMENTED_PATHS = [
   '/api/v1/purchase-orders/{id}/receive',
   '/api/v1/alerts',
   '/api/v1/events',
+  '/api/v1/dashboard',
   '/api/v1/documents/receipt-notes/{groupReference}',
   '/api/v1/documents/delivery-notes/{groupReference}',
   '/api/v1/documents/inventory-reports/{id}',

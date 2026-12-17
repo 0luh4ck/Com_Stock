@@ -8,6 +8,7 @@ import type { FastifyInstance } from 'fastify';
 import type { RouteServices } from '../route-services.js';
 import { requirePermission } from '../shared/authentication.js';
 import { BEARER_SECURITY, ERROR_RESPONSES } from '../shared/error-responses.js';
+import { registerDashboardRoute } from '../dashboard/dashboard.route.js';
 import { registerEventsRoute } from './events.route.js';
 
 const schema = {
@@ -30,4 +31,5 @@ export function registerAlertRoutes(app: FastifyInstance, services: RouteService
     },
   });
   registerEventsRoute(app, services);
+  registerDashboardRoute(app, services);
 }

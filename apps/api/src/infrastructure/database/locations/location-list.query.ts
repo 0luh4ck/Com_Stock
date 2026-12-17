@@ -5,12 +5,19 @@ import type { DatabaseClient } from '../database-client.js';
 import { pageArguments } from '../paging.js';
 import { LOCATION_SELECT } from './location-select.js';
 
+function searchFilter(search: string | undefined): Prisma.LocationWhereInput {
+  if (!search) return {};
+  const contains = { contains: search, mode: 'insensitive' as const };
+  return { OR: [{ code: contains }, { name: contains }] };
+}
+
 function locationWhere(query: LocationListQuery): Prisma.LocationWhereInput {
   return {
     deletedAt: null,
     ...(query.warehouseId ? { warehouseId: query.warehouseId } : {}),
     ...(query.parentId ? { parentId: query.parentId } : {}),
     ...(query.type ? { type: query.type } : {}),
+    ...searchFilter(query.q),
   };
 }
 
