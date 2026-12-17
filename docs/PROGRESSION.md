@@ -71,7 +71,7 @@ Légende : `[ ]` à faire, `[x]` fait et prouvé (date, commit, résultat de `pn
 - Preuves (2026-12-17) : `pnpm verify` vert (typecheck, lint, check:limits 100 dossiers, 54 fichiers / 299 tests). Couverts : parcours DRAFT, ORDERED, PARTIAL, RECEIVED avec mouvements liés aux lignes ; dépassement cumulé `422` sans écriture ; annulation (brouillon, commandé, refusée après réception) ; transitions invalides `409` ; fournisseur de mauvais type ou inconnu `422` ; produit en double `400` ; RBAC par rôle (le magasinier réceptionne sans créer) ; `401` sans jeton ; 10 réceptions simultanées sur un bon de 5 : exactement 5 réussies ; Swagger = routes enregistrées.
 - Limites : D-036.
 
-## Phase 7 — Alertes et SSE
+## Phase 7 — Alertes et SSE (livrée sur `develop`, `pnpm verify` vert, PR #1 `develop` vers `main` ouverte le 2026-12-17, en attente de fusion par l'utilisateur)
 
 - [x] 7.1 Règles pures d'alerte, port et store Prisma, évaluation dans le moteur de mouvements, `GET /alerts`
 - [x] 7.2 `EventHub` en mémoire, diffusion après validation de la transaction, `GET /events` (SSE authentifié, heartbeat, fermeture propre)
