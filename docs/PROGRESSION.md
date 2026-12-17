@@ -23,7 +23,7 @@ Légende : `[ ]` à faire, `[x]` fait et prouvé (date, commit, résultat de `pn
 - Preuves (2026-12-17) : `pnpm db:up && pnpm db:migrate && pnpm db:seed` sans erreur ; persistance après `docker restart` (4 utilisateurs, 2 migrations) ; `prisma migrate diff` vide ; `pnpm verify` vert (typecheck, lint, check:limits 10 dossiers, 11 tests dont 9 d'intégration).
 - Reportés : `db:seed:volume` (phase 3), `db:backup` / `db:restore` (phase 13) — voir D-013.
 
-## Phase 2 — Socle API, authentification, RBAC, audit
+## Phase 2 — Socle API, authentification, RBAC, audit (livrée : fusion dans `main`, tag `v0.2.0`, 2026-12-17, `pnpm verify` vert sur `develop`)
 
 - [x] 2.1 `packages/shared` : matrice RBAC unique (18 permissions, 4 rôles), schémas Zod stricts (auth, utilisateurs, audit, pagination, erreurs)
 - [x] 2.2 Domaine et application : politique de blocage, classification du refresh, cas d'usage login / refresh / logout, gestion des utilisateurs, audit transactionnel (unité de travail)
