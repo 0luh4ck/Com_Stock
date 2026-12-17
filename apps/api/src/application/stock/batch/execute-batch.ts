@@ -9,6 +9,7 @@ import { applyMovement } from './apply-movement.js';
 import type { MovementBatch } from './planned-movement.js';
 
 async function assertPeriodOpen(context: TransactionContext, at: Date): Promise<void> {
+  await context.periods.lockShared();
   const { year, month } = periodOf(at);
   if (await context.periods.isClosed(year, month)) throw new PeriodClosedError(year, month);
 }

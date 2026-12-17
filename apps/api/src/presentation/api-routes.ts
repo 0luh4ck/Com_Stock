@@ -2,7 +2,9 @@ import type { FastifyPluginAsync } from 'fastify';
 import { registerAuditRoutes } from './audit/audit.routes.js';
 import { registerAuthRoutes } from './auth/auth.routes.js';
 import { registerCatalogRoutes } from './catalog/catalog.routes.js';
+import { registerInventoryRoutes } from './inventory/inventory.routes.js';
 import { registerLocationRoutes } from './locations/location.routes.js';
+import { registerPeriodRoutes } from './periods/period.routes.js';
 import { registerStockRoutes } from './stock/stock.routes.js';
 import { registerMoneyRoutes } from './money/money.routes.js';
 import type { RouteServices } from './route-services.js';
@@ -22,5 +24,7 @@ export function createApiPlugin(services: RouteServices): FastifyPluginAsync {
     registerLocationRoutes(api, services);
     registerMoneyRoutes(api, services);
     registerStockRoutes(api, services);
+    registerPeriodRoutes(api, services);
+    registerInventoryRoutes(api, services);
   };
 }

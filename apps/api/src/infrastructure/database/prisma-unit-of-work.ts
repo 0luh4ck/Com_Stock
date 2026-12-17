@@ -8,10 +8,7 @@ import { createExchangeRateStore } from './exchange-rates/exchange-rate.store.js
 import { createLocationStore } from './locations/location.store.js';
 import { createPartyStore } from './parties/party.store.js';
 import { createProductStore } from './products/product.store.js';
-import { createMovementStore } from './stock/movements/movement.store.js';
-import { createPeriodStore } from './stock/period.store.js';
-import { createStockLevelStore } from './stock/levels/stock-level.store.js';
-import { createValuationStore } from './stock/valuation/valuation.store.js';
+import { createStockContext } from './prisma-stock-context.js';
 import { createSettingStore } from './settings/setting.store.js';
 import { createUnitStore } from './units/unit.store.js';
 import { createUserRepository } from './users/user.repository.js';
@@ -32,10 +29,7 @@ function createContext(db: DatabaseClient) {
     currencies: createCurrencyStore(db),
     exchangeRates: createExchangeRateStore(db),
     settings: createSettingStore(db),
-    stockLevels: createStockLevelStore(db),
-    movements: createMovementStore(db),
-    periods: createPeriodStore(db),
-    valuations: createValuationStore(db),
+    ...createStockContext(db),
   };
 }
 
