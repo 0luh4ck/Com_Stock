@@ -3,12 +3,14 @@ import type { createListAuditLogsUseCase } from '../application/audit/list-audit
 import type { createLoginUseCase } from '../application/auth/login.use-case.js';
 import type { createLogoutUseCase } from '../application/auth/logout.use-case.js';
 import type { createRefreshUseCase } from '../application/auth/refresh.use-case.js';
-import type { CatalogServices } from '../composition/catalog-composition.js';
-import type { InventoryServices } from '../composition/inventory-composition.js';
-import type { MoneyServices } from '../composition/money-composition.js';
-import type { PeriodServices } from '../composition/period-composition.js';
-import type { PurchasingServices } from '../composition/purchasing-composition.js';
-import type { StockServices } from '../composition/stock-composition.js';
+import type { AlertServices } from '../composition/modules/alert-composition.js';
+import type { EventHub } from '../infrastructure/events/event-hub.js';
+import type { CatalogServices } from '../composition/modules/catalog-composition.js';
+import type { InventoryServices } from '../composition/modules/inventory-composition.js';
+import type { MoneyServices } from '../composition/modules/money-composition.js';
+import type { PeriodServices } from '../composition/modules/period-composition.js';
+import type { PurchasingServices } from '../composition/modules/purchasing-composition.js';
+import type { StockServices } from '../composition/modules/stock-composition.js';
 import type { createCreateUserUseCase } from '../application/users/create-user.use-case.js';
 import type { createDeleteUserUseCase } from '../application/users/delete-user.use-case.js';
 import type {
@@ -24,9 +26,12 @@ export interface RouteServices
     StockServices,
     PeriodServices,
     InventoryServices,
-    PurchasingServices {
+    PurchasingServices,
+    AlertServices {
   readonly authenticate: preHandlerAsyncHookHandler;
   readonly loginRateLimitPerMinute: number;
+  readonly eventHub: EventHub;
+  readonly heartbeatMilliseconds: number;
   readonly login: ReturnType<typeof createLoginUseCase>;
   readonly refresh: ReturnType<typeof createRefreshUseCase>;
   readonly logout: ReturnType<typeof createLogoutUseCase>;

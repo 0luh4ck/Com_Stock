@@ -1,19 +1,19 @@
 import { randomUUID } from 'node:crypto';
-import { createRecordKitIssue } from '../application/stock/use-cases/kit-issue-use-case.js';
+import { createRecordKitIssue } from '../../application/stock/use-cases/kit-issue-use-case.js';
 import {
   createRecordIssue,
   createRecordSupplierReturn,
-} from '../application/stock/use-cases/issue-use-cases.js';
+} from '../../application/stock/use-cases/issue-use-cases.js';
 import {
   createListMovements,
   createListStockLevels,
-} from '../application/stock/use-cases/read-use-cases.js';
+} from '../../application/stock/use-cases/read-use-cases.js';
 import {
   createRecordCustomerReturn,
   createRecordReceipt,
-} from '../application/stock/use-cases/receipt-use-cases.js';
-import { createRecordTransfer } from '../application/stock/use-cases/transfer-use-case.js';
-import type { EntityDeps } from '../application/shared/entity-deps.js';
+} from '../../application/stock/use-cases/receipt-use-cases.js';
+import { createRecordTransfer } from '../../application/stock/use-cases/transfer-use-case.js';
+import type { EntityDeps } from '../../application/shared/entity-deps.js';
 
 export interface StockServices {
   readonly recordReceipt: ReturnType<typeof createRecordReceipt>;

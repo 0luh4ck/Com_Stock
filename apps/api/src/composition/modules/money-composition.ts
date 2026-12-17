@@ -2,14 +2,17 @@ import {
   createCreateCurrency,
   createListCurrencies,
   createUpdateCurrency,
-} from '../application/money/currency-use-cases.js';
+} from '../../application/money/currency-use-cases.js';
 import {
   createCreateExchangeRate,
   createGetEffectiveRate,
   createListExchangeRates,
-} from '../application/money/exchange-rate-use-cases.js';
-import { createListSettings, createUpdateSetting } from '../application/money/setting-use-cases.js';
-import type { EntityDeps } from '../application/shared/entity-deps.js';
+} from '../../application/money/exchange-rate-use-cases.js';
+import {
+  createListSettings,
+  createUpdateSetting,
+} from '../../application/money/setting-use-cases.js';
+import type { EntityDeps } from '../../application/shared/entity-deps.js';
 
 export interface MoneyServices {
   readonly currencies: {

@@ -4,6 +4,7 @@ import { PeriodClosedError } from '../../../domain/stock/stock-errors.js';
 import type { TransactionContext } from '../../../domain/shared/unit-of-work.js';
 import type { Actor } from '../../shared/actor.js';
 import { recordChange } from '../../shared/entity-audit.js';
+import { evaluateAlerts } from '../../alerts/evaluate-alerts.js';
 import { selectStrategy } from '../../valuation/select-strategy.js';
 import { applyMovement } from './apply-movement.js';
 import type { MovementBatch } from './planned-movement.js';
@@ -61,5 +62,6 @@ export async function executeBatch(
   await assertPeriodOpen(context, batch.occurredAt);
   await lockAll(context, batch);
   const movements = await applyAll(context, actor, batch);
+  await evaluateAlerts(context, batch.movements, batch.occurredAt);
   return { groupReference: batch.groupReference, movements };
 }

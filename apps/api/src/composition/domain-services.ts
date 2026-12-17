@@ -1,10 +1,11 @@
 import type { EntityDeps } from '../application/shared/entity-deps.js';
-import { createCatalogServices } from './catalog-composition.js';
-import { createInventoryServices } from './inventory-composition.js';
-import { createMoneyServices } from './money-composition.js';
-import { createPeriodServices } from './period-composition.js';
-import { createPurchasingServices } from './purchasing-composition.js';
-import { createStockServices } from './stock-composition.js';
+import { createAlertServices } from './modules/alert-composition.js';
+import { createCatalogServices } from './modules/catalog-composition.js';
+import { createInventoryServices } from './modules/inventory-composition.js';
+import { createMoneyServices } from './modules/money-composition.js';
+import { createPeriodServices } from './modules/period-composition.js';
+import { createPurchasingServices } from './modules/purchasing-composition.js';
+import { createStockServices } from './modules/stock-composition.js';
 
 export function createDomainServices(deps: EntityDeps) {
   return {
@@ -14,5 +15,6 @@ export function createDomainServices(deps: EntityDeps) {
     ...createPeriodServices(deps),
     ...createInventoryServices(deps),
     ...createPurchasingServices(deps),
+    ...createAlertServices(deps.unitOfWork),
   };
 }

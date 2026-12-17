@@ -1,4 +1,5 @@
 import type { FastifyPluginAsync } from 'fastify';
+import { registerAlertRoutes } from './alerts/alerts.routes.js';
 import { registerAuditRoutes } from './audit/audit.routes.js';
 import { registerAuthRoutes } from './auth/auth.routes.js';
 import { registerCatalogRoutes } from './catalog/catalog.routes.js';
@@ -28,5 +29,6 @@ export function createApiPlugin(services: RouteServices): FastifyPluginAsync {
     registerPeriodRoutes(api, services);
     registerInventoryRoutes(api, services);
     registerPurchasingRoutes(api, services);
+    registerAlertRoutes(api, services);
   };
 }
