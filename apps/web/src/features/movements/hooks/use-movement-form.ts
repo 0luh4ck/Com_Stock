@@ -17,8 +17,13 @@ function toBody(kind: MovementKind, fields: MovementFields): Record<string, stri
     : { productId, locationId, quantity };
 }
 
+const EMPTY_FIELDS: MovementFields = { productId: '', locationId: '', quantity: '', unitCost: '' };
+
 export function useMovementForm(kind: MovementKind) {
-  const form = useForm<MovementFields>({ resolver: zodResolver(movementFormSchema(kind)) });
+  const form = useForm<MovementFields>({
+    resolver: zodResolver(movementFormSchema(kind)),
+    defaultValues: EMPTY_FIELDS,
+  });
   const [failure, setFailure] = useState<string | null>(null);
   const record = useRecordMovement(kind);
   const submit = form.handleSubmit(async (fields) => {
@@ -26,7 +31,7 @@ export function useMovementForm(kind: MovementKind) {
     try {
       await record.mutateAsync(toBody(kind, fields));
       toast.success(kind === 'receipts' ? 'Entrée enregistrée' : 'Sortie enregistrée');
-      form.reset({ productId: '', locationId: '', quantity: '', unitCost: '' });
+      form.reset(EMPTY_FIELDS);
     } catch (error: unknown) {
       setFailure(failureMessage(error));
     }

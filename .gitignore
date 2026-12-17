@@ -6,3 +6,5 @@ coverage/
 .env.local
 apps/api/src/infrastructure/generated/
 backups/
+playwright-report/
+test-results/
