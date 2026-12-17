@@ -17,3 +17,4 @@ export * from './periods/periods.js';
 export * from './inventory/inventory.js';
 export * from './purchasing/purchase-orders.js';
 export * from './alerts/alert-views.js';
+export * from './documents/document-queries.js';

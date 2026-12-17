@@ -78,6 +78,14 @@ Légende : `[ ]` à faire, `[x]` fait et prouvé (date, commit, résultat de `pn
 - Preuves (2026-12-17) : `pnpm verify` vert (typecheck, lint, check:limits 107 dossiers, 58 fichiers / 315 tests). Couverts : ouverture sous le seuil, une seule alerte ouverte par couple, résolution puis réouverture, seuil nul ignoré, seuil d'emplacement prioritaire, sortie refusée sans alerte ; événement SSE `ALERT_OPENED` reçu sur un vrai serveur après une sortie passant sous le seuil, puis `ALERT_RESOLVED` ; heartbeat ; `401` sans jeton ou jeton invalide ; fermeture de l'application avec un flux ouvert ; Swagger = routes enregistrées.
 - Limites : D-037.
 
-## Phases 8 à 13
+## Phase 8 — Documents et codes-barres (livrée sur `develop`, `pnpm verify` vert ; dans la PR #1 vers `main`)
+
+- [x] 8.1 Modèle de tableau, bons de réception et de livraison, rapport d'inventaire, état de valorisation (fonctions pures), neutralisation des formules
+- [x] 8.2 Rendus PDF (`pdfkit`), Excel (`exceljs`) et étiquettes PNG Code 128 / QR (`bwip-js`)
+- [x] 8.3 Routes `/documents/*` et `/labels/*` avec RBAC `EXPORT_DOCUMENTS` / `EXPORT_REPORTS`
+- Preuves (2026-12-17) : `pnpm verify` vert (typecheck, lint, check:limits, 63 fichiers / 331 tests). Fichiers générés puis relus dans les tests : PDF relu avec `pdfjs-dist` (titre, SKU), Excel relu avec `exceljs` (titre, en-têtes, ligne de données, nombre de lignes, valeur totale, écart d'inventaire `-3`), PNG vérifiés par leur signature, Code 128 différent de QR ; formule `=cmd|calc` neutralisée ; `404` référence inconnue ou mauvais type, `400` format ou type inconnu ; RBAC (magasinier refusé sur les rapports, autorisé sur les bons) ; `401` sans jeton ; Swagger = routes enregistrées.
+- Limites : D-038.
+
+## Phases 9 à 13
 
 Détaillées au démarrage de chaque phase (`README.md` §F).
