@@ -33,6 +33,14 @@ const DOCUMENTED_PATHS = [
   '/api/v1/exchange-rates/effective',
   '/api/v1/settings',
   '/api/v1/settings/{key}',
+  '/api/v1/movements',
+  '/api/v1/movements/receipts',
+  '/api/v1/movements/issues',
+  '/api/v1/movements/transfers',
+  '/api/v1/movements/supplier-returns',
+  '/api/v1/movements/customer-returns',
+  '/api/v1/movements/kit-issues',
+  '/api/v1/stock-levels',
 ];
 
 it('documente dans Swagger exactement les routes enregistrées', async () => {

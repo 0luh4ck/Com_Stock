@@ -46,6 +46,17 @@ Légende : `[ ]` à faire, `[x]` fait et prouvé (date, commit, résultat de `pn
 - Volumétrie mesurée sur la base de développement (50 000 produits, 200 000 mouvements), serveur réel, 100 requêtes par URL, p95 : `/products?page=1&pageSize=50` 61 ms ; recherche `q=` 15 à 17 ms ; `/products?page=500&pageSize=100&sortBy=name` **292,6 ms** (limite de 300 ms presque atteinte, pas d'index B-tree sur la désignation) ; `/locations`, `/warehouses`, `/parties` moins de 10 ms. La recherche `Ctrl+K` s'appuie sur la recherche `q=`.
 - Limites : D-022 à D-028 ; le test de pagination sur 50 000 produits est une mesure manuelle, pas un test automatisé.
 
-## Phases 4 à 13
+## Phase 4 — Mouvements et verrous (livrée : fusion dans `main`, tag `v0.4.0`, 2026-12-17, `pnpm verify` vert sur `develop`)
+
+- [x] 4.1 Schémas partagés des mouvements et niveaux, codes d'erreur `STOCK_INSUFFICIENT` et `PERIOD_CLOSED`
+- [x] 4.2 Domaine : règles de niveau (stock non négatif), dates, PUMP, FIFO ; ports de stock
+- [x] 4.3 Infrastructure : verrous `FOR UPDATE` triés, niveaux, mouvements, valorisation, couches de coût, périodes
+- [x] 4.4 Application : lot de mouvements, stratégies de valorisation, entrées, sorties, transferts, retours fournisseur et client, sorties de kit
+- [x] 4.5 Routes : `/movements/{receipts,issues,transfers,supplier-returns,customer-returns,kit-issues}`, `GET /movements`, `GET /stock-levels`
+- Preuves (2026-12-17) : `pnpm verify` vert (typecheck, lint, check:limits 80 dossiers, 43 fichiers / 253 tests). Couverts : 20 sorties simultanées sur un stock de 10 → exactement 10 réussies et 10 refusées, stock final 0, aucun deadlock ; 20 transferts croisés simultanés sans deadlock, total conservé ; entrées et sorties mêlées cohérentes ; kit avec composant manquant → rien modifié (409) ; PUMP et FIFO (tests unitaires et d'intégration) ; transfert à valorisation globale inchangée ; conversion de conditionnement et de devise ; période clôturée et antidatage `409` ; date future `422` ; tiers de mauvais type ou archivé `422` ; RBAC des 6 routes d'écriture ; audit transactionnel.
+- Preuve de sensibilité : retrait temporaire des deux `FOR UPDATE` → les 3 tests de concurrence échouent (mises à jour perdues, deadlocks) ; fichiers restaurés, tout vert.
+- Limites : D-029 à D-033. Alertes de seuil : phase 7. Gestion des clôtures et inventaires (mouvements `ADJUSTMENT`) : phase 5.
+
+## Phases 5 à 13
 
 Détaillées au démarrage de chaque phase (`README.md` §F).

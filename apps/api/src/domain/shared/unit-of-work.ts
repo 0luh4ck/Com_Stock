@@ -3,6 +3,12 @@ import type { RefreshTokenRepository } from '../auth/auth-ports.js';
 import type { PartyStore, ProductStore, UnitStore } from '../catalog/catalog-ports.js';
 import type { LocationStore, WarehouseStore } from '../locations/location-ports.js';
 import type { CurrencyStore, ExchangeRateStore, SettingStore } from '../money/money-ports.js';
+import type {
+  MovementStore,
+  PeriodStore,
+  StockLevelStore,
+  ValuationStore,
+} from '../stock/stock-ports.js';
 import type { UserRepository } from '../users/user-ports.js';
 
 export interface TransactionContext {
@@ -17,6 +23,10 @@ export interface TransactionContext {
   readonly currencies: CurrencyStore;
   readonly exchangeRates: ExchangeRateStore;
   readonly settings: SettingStore;
+  readonly stockLevels: StockLevelStore;
+  readonly movements: MovementStore;
+  readonly periods: PeriodStore;
+  readonly valuations: ValuationStore;
 }
 
 export interface UnitOfWork {

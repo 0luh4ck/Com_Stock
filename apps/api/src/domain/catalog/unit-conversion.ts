@@ -1,4 +1,5 @@
-import { Decimal } from 'decimal.js';
+import type { Decimal } from 'decimal.js';
+import { ExactDecimal } from '../shared/decimal.js';
 import { DomainError } from '../shared/errors.js';
 
 export class InvalidConversionFactorError extends DomainError {
@@ -8,7 +9,7 @@ export class InvalidConversionFactorError extends DomainError {
 }
 
 export function toBaseQuantity(quantity: Decimal.Value, factor: Decimal.Value): Decimal {
-  const decimalFactor = new Decimal(factor);
+  const decimalFactor = new ExactDecimal(factor);
   if (!decimalFactor.isFinite() || decimalFactor.lte(0)) throw new InvalidConversionFactorError();
-  return new Decimal(quantity).mul(decimalFactor);
+  return new ExactDecimal(quantity).mul(decimalFactor);
 }
