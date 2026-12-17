@@ -14,7 +14,8 @@ async function start(): Promise<void> {
   loadEnvironmentFile();
   const config = loadConfig(process.env);
   const prisma = createPrismaClient(config.databaseUrl);
-  const app = await buildApp({ config, prisma });
+  const webRoot = new URL('../../web/dist', import.meta.url).pathname;
+  const app = await buildApp({ config, prisma, webRoot });
   const stop = async (): Promise<void> => {
     await app.close();
     await prisma.$disconnect();

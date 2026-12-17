@@ -8,6 +8,7 @@ export const vitestConfig = defineConfig({
   test: {
     passWithNoTests: true,
     projects: [
+      'apps/web',
       {
         test: {
           name: 'unit',

@@ -9,6 +9,7 @@ import { systemClock } from './infrastructure/security/system-clock.js';
 import { createApiPlugin } from './presentation/api-routes.js';
 import { createLogger } from './presentation/plugins/logger.js';
 import { registerSecurity } from './presentation/plugins/security.js';
+import { registerWebApp } from './presentation/plugins/web-static.js';
 import { registerSwagger } from './presentation/plugins/swagger.js';
 import { registerErrorHandler } from './presentation/shared/error-handler.js';
 
@@ -17,6 +18,7 @@ export interface AppOptions {
   readonly prisma: PrismaClient;
   readonly clock?: Clock;
   readonly logStream?: Writable;
+  readonly webRoot?: string;
 }
 
 function loggerFor(options: AppOptions) {
@@ -38,5 +40,6 @@ export async function buildApp(options: AppOptions): Promise<FastifyInstance> {
     options.clock ?? systemClock,
   );
   await app.register(createApiPlugin(services), { prefix: '/api/v1' });
+  if (options.webRoot) await registerWebApp(app, options.webRoot);
   return app;
 }
